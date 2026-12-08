@@ -127,21 +127,6 @@
     font-size:10px;letter-spacing:.16em;color:rgba(255,255,255,.52);
     border-left:1px solid rgba(255,255,255,.22); padding-left:9px; margin-left:2px;
   }
-  .eyebrow{
-    display:flex;align-items:center;gap:8px;
-    font-size:10.5px;letter-spacing:.2em;color:rgba(255,255,255,.55);
-    text-transform:uppercase; margin-bottom:9px;
-  }
-  .onair{display:inline-flex;align-items:center;gap:6px;color:#8FB4FF;letter-spacing:.08em}
-  .dot{
-    width:6px;height:6px;border-radius:50%;background:#4E8BFF;
-    box-shadow:0 0 0 0 rgba(78,139,255,.7);animation:pulse 2.4s ease-out infinite;
-  }
-  @keyframes pulse{
-    0%{box-shadow:0 0 0 0 rgba(78,139,255,.65)}
-    70%{box-shadow:0 0 0 7px rgba(78,139,255,0)}
-    100%{box-shadow:0 0 0 0 rgba(78,139,255,0)}
-  }
   h1{
     margin:0;
     font-size:clamp(25px,6.4vw,40px);
@@ -150,25 +135,9 @@
     letter-spacing:-.035em;
   }
   h1 em{font-style:normal;color:#9CC0FF}
-  .plate p{
-    margin:12px 0 0;
-    color:rgba(255,255,255,.62);
-    font-size:13.5px;
-    max-width:30em;
-    line-height:1.65;
-  }
   .plate-in > div:first-child{flex:1 1 auto;min-width:0}
-  .stats{display:none;gap:26px;flex:0 0 auto;padding-bottom:4px}
-  .stat{text-align:right}
-  .stat b{
-    display:block;font-size:28px;font-weight:500;line-height:1;
-    font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:-.03em;
-  }
-  .stat span{display:block;margin-top:7px;font-size:10.5px;letter-spacing:.13em;color:rgba(255,255,255,.5)}
-  .stat.dim b{color:rgba(255,255,255,.42)}
   @media (min-width:820px){
-    .stats{display:flex}
-    .plate-in{padding:20px 32px 34px;align-items:flex-start}
+    .plate-in{padding:20px 32px 34px}
   }
 
   /* ── 필터 탭 ──────────────────────────────────────────── */
@@ -261,7 +230,6 @@
     margin:0 0 6px;font-size:19px;line-height:1.35;font-weight:800;letter-spacing:-.02em;
   }
   @media (min-width:940px){.now h2{font-size:21px}}
-  .now p{margin:0;font-size:13px;color:var(--muted);line-height:1.6}
   .chapter{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0 0;padding:0;list-style:none}
   .chapter li{
     display:inline-flex;align-items:center;gap:6px;
@@ -300,13 +268,6 @@
     margin:0;font-size:12px;letter-spacing:.14em;color:var(--faint);font-weight:700;text-transform:uppercase;
   }
   .list-head span{font-size:12px;color:var(--faint);font-family:"JetBrains Mono",monospace}
-  .soon-note{
-    display:none;gap:9px;align-items:flex-start;
-    margin:0 0 10px;padding:11px 13px;border-radius:12px;
-    background:var(--chip);color:var(--muted);font-size:12px;line-height:1.55;
-  }
-  .soon-note.on{display:flex}
-  .soon-note b{color:var(--text);font-weight:700}
 
   .cards{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);min-width:0}
   @media (min-width:600px) and (max-width:939px){.cards{grid-template-columns:1fr 1fr}}
@@ -378,10 +339,6 @@
     margin:0 0 3px;font-size:14px;line-height:1.4;font-weight:700;letter-spacing:-.01em;
     display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
   }
-  .card .desc{
-    margin:0;font-size:12px;line-height:1.5;color:var(--muted);
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-  }
   .card .chain{
     margin:8px 0 0;font-size:10.5px;line-height:1.5;color:var(--faint);
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
@@ -393,7 +350,6 @@
     .thumb{aspect-ratio:auto;min-height:100px;align-self:stretch}
     .card .body{padding:10px 12px 11px}
     .card h3{font-size:13.5px}
-    .card .desc{font-size:11.5px;-webkit-line-clamp:2}
     .card .chain{font-size:10px;margin-top:6px}
     .soonart span{font-size:8.5px;letter-spacing:.14em}
   }
@@ -404,22 +360,13 @@
     padding:26px 18px calc(24px + env(safe-area-inset-bottom));
   }
   @media (min-width:820px){footer{padding:34px 32px calc(30px + env(safe-area-inset-bottom))}}
-  .ask{
-    display:inline-flex;align-items:center;gap:9px;
-    padding:11px 16px;border-radius:11px;
-    border:1px solid var(--line);background:var(--surface);
-    color:var(--text);text-decoration:none;
-    font-size:12.5px;font-weight:600;
-    box-shadow:var(--shadow);
-    transition:border-color .16s ease, transform .16s ease;
-  }
-  .ask:hover{border-color:var(--accent);transform:translateY(-1px)}
-  .ask svg{width:15px;height:15px;color:var(--accent);flex:0 0 auto}
   .foot-note{
-    margin:14px 0 0;font-size:11px;color:var(--faint);line-height:1.7;
+    margin:0;font-size:11.5px;color:var(--faint);line-height:1.7;
     display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;
   }
   .foot-note .sep{width:1px;height:10px;background:var(--line)}
+  .foot-note a{color:var(--muted);text-decoration:none;font-weight:600}
+  .foot-note a:hover{color:var(--accent)}
 
   /* ── 토스트 ──────────────────────────────────────────── */
   .toast{
@@ -465,17 +412,7 @@
         <b>한국결제시스템</b>
         <span>HANKUKPAY</span>
       </div>
-      <div class="eyebrow">
-        <span class="onair"><span class="dot"></span>지금 볼 수 있는 교육 3편</span>
-        <span>·</span>
-        <span>병·의원 결제 교육센터</span>
-      </div>
       <h1>단말기 결제, <em>보고 따라 하면</em> 됩니다</h1>
-      <p>데스크에서 바로 쓰는 결제 순서만 짧게 담았습니다. 필요한 영상을 골라 누르면 위 화면에서 바로 재생됩니다.</p>
-    </div>
-    <div class="stats">
-      <div class="stat"><b class="mono">03</b><span>재생 가능</span></div>
-      <div class="stat dim"><b class="mono">04</b><span>준비 중</span></div>
     </div>
   </div>
 </header>
@@ -507,7 +444,6 @@
             <span class="dur mono" id="nowDur">01:18</span>
           </div>
           <h2 id="nowTitle">토스프론트 결제 방법</h2>
-          <p id="nowDesc"></p>
           <ol class="chapter" id="nowChapter"></ol>
         </div>
       </div>
@@ -525,12 +461,6 @@
         <h2>교육 영상</h2>
         <span id="listCount">7편</span>
       </div>
-      <div class="soon-note" id="soonNote">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="margin-top:1px;flex:0 0 auto" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/>
-        </svg>
-        <span><b>아직 준비 중인 교육</b>입니다. 실제 단말기 화면 캡처가 도착하는 대로 토스프론트 영상과 같은 방식으로 제작해 이 자리에 올립니다.</span>
-      </div>
       <div class="cards" id="cards"></div>
     </div>
 
@@ -538,18 +468,10 @@
 </main>
 
 <footer>
-  <a class="ask" href="mailto:info@hankukpay.com?subject=%ED%95%9C%EA%B5%AD%EA%B2%B0%EC%A0%9C%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EA%B5%90%EC%9C%A1%20%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%20%EB%AC%B8%EC%9D%98">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M21 11.5a8.4 8.4 0 0 1-8.4 8.4H8L3 21l1.2-4.7A8.4 8.4 0 0 1 11.6 3v0A8.4 8.4 0 0 1 21 11.5z"/>
-    </svg>
-    추가할 영상이나 수정 사항 알려 주기
-  </a>
   <div class="foot-note">
-    <span>주식회사 한국결제시스템 · 병·의원 결제 교육센터</span>
+    <span>주식회사 한국결제시스템</span>
     <span class="sep"></span>
-    <span>문의 info@hankukpay.com</span>
-    <span class="sep"></span>
-    <span>닥터팔레트 연동 단말기 교육 자료</span>
+    <a href="mailto:info@hankukpay.com">문의 info@hankukpay.com</a>
   </div>
 </footer>
 
@@ -563,49 +485,42 @@
     {
       id:"kpn-toss", no:"01", group:"kpn", badge:"b-kpn", label:"KPN · 토스프론트",
       title:"토스프론트 결제 방법",
-      desc:"닥터팔레트 수납 화면에서 최종 수납까지 — 삼성페이·애플페이·실물카드·페이스페이·QR결제를 한 번에 봅니다.",
       dur:"01:18", src:"kpn_toss_front_final.mp4", poster:"poster-toss.jpg",
       steps:["남은 금액 확인","수납 추가","카드 / 페이","할부 · 고운맘","최종 수납"]
     },
     {
       id:"kpn-naver", no:"02", group:"kpn", badge:"b-kpn", label:"KPN · 네이버커넥트",
       title:"네이버커넥트 결제 방법",
-      desc:"수납 5단계와 결제 4가지 방법, 그리고 결제 후 네이버 리뷰를 남기는 방법까지 이어서 안내합니다.",
       dur:"01:43", src:"kpn_naver_full_final_10mb.mp4", poster:"poster-naver.jpg",
       steps:["남은 금액 확인","수납 추가","카드 / 페이","할부 · 고운맘","최종 수납","네이버 리뷰"]
     },
     {
       id:"naver-review", no:"03", group:"etc", badge:"b-etc", label:"리뷰 · 네이버",
       title:"네이버 리뷰 작성 안내",
-      desc:"결제 후 문자로 받은 링크로 네이버 MY플레이스 리뷰를 남기는 4단계. 환자분께 보여 드릴 때 쓰는 영상입니다.",
       dur:"00:37", src:"naver_review_tutorial.mp4", poster:"poster-review.jpg",
       steps:["번호 입력","문자 링크","방문 정보","리뷰 등록"]
     },
     {
       id:"kis", no:"04", group:"kis", badge:"b-kis", label:"KIS",
       title:"KIS 단말기 결제",
-      desc:"KIS 단말기로 수납하는 순서입니다. 실제 화면 캡처가 도착하는 대로 제작합니다.",
       soon:true,
       steps:["남은 금액 확인","수납 추가","카드 / 페이","할부","최종 수납"]
     },
     {
       id:"koces", no:"05", group:"koces", badge:"b-koces", label:"KOCES",
       title:"KOCES 단말기 결제",
-      desc:"KOCES 단말기로 수납하는 순서입니다. 실제 화면 캡처가 도착하는 대로 제작합니다.",
       soon:true,
       steps:["남은 금액 확인","수납 추가","카드 / 페이","할부","최종 수납"]
     },
     {
       id:"cancel", no:"06", group:"etc", badge:"b-etc", label:"공통 · 취소",
       title:"카드 결제 취소 방법",
-      desc:"단말기에서 결제를 취소하는 순서입니다. 화면 캡처가 도착하는 대로 제작합니다.",
       soon:true,
       steps:["승인 내역 조회","거래 선택","취소 요청","취소 확인"]
     },
     {
       id:"cash", no:"07", group:"etc", badge:"b-etc", label:"공통 · 현금",
       title:"현금결제 · 현금영수증",
-      desc:"현금 수납과 현금영수증(휴대폰 번호·사업자번호) 발급 순서입니다. 화면 캡처가 도착하는 대로 제작합니다.",
       soon:true,
       steps:["현금 수납","현금영수증 발급","발급 확인"]
     }
@@ -617,10 +532,8 @@
   var nowVol     = document.getElementById("nowVol");
   var nowDur     = document.getElementById("nowDur");
   var nowTitle   = document.getElementById("nowTitle");
-  var nowDesc    = document.getElementById("nowDesc");
   var nowChapter = document.getElementById("nowChapter");
   var listCount  = document.getElementById("listCount");
-  var soonNote   = document.getElementById("soonNote");
   var nextHint   = document.getElementById("nextHint");
   var nextTitle  = document.getElementById("nextTitle");
   var nextPlay   = document.getElementById("nextPlay");
@@ -649,9 +562,6 @@
       return state.filter === "all" || l.group === state.filter;
     });
     listCount.textContent = shown.length + "편";
-
-    var onlySoon = shown.length > 0 && shown.every(function(l){ return !!l.soon; });
-    soonNote.classList.toggle("on", onlySoon);
 
     cardsEl.innerHTML = "";
     shown.forEach(function(l){
@@ -682,13 +592,12 @@
             + (l.soon ? '<span class="badge b-soon" style="margin-left:auto">준비 중</span>' : '')
           + '</div>'
           + '<h3>' + l.title + '</h3>'
-          + '<p class="desc">' + l.desc + '</p>'
           + '<p class="chain"><b>' + l.steps.length + '단계</b> · ' + chain + '</p>'
         + '</div>';
 
       card.addEventListener("click", function(){
         if(l.soon){
-          toast("준비 중인 교육입니다. 완성되면 이 자리에서 바로 볼 수 있어요.");
+          toast("아직 준비 중인 영상입니다.");
           return;
         }
         select(l.id, true);
@@ -730,7 +639,6 @@
     nowVol.textContent = "VOL." + l.no;
     nowDur.textContent = l.dur;
     nowTitle.textContent = l.title;
-    nowDesc.textContent = l.desc;
 
     nowChapter.innerHTML = "";
     l.steps.forEach(function(s, i){
