@@ -434,8 +434,7 @@
     <div class="tabs" role="tablist" aria-label="단말기 구분">
       <button class="tab" role="tab" data-filter="all" aria-selected="true">전체 <span class="n">7</span></button>
       <button class="tab" role="tab" data-filter="kpn" aria-selected="false">KPN <span class="n">2</span></button>
-      <button class="tab" role="tab" data-filter="kis" aria-selected="false">KIS <span class="n">1</span></button>
-      <button class="tab" role="tab" data-filter="koces" aria-selected="false">KOCES <span class="n">1</span></button>
+      <button class="tab" role="tab" data-filter="kis" aria-selected="false">KIS · KOCES <span class="n">2</span></button>
       <button class="tab" role="tab" data-filter="etc" aria-selected="false">리뷰·기타 <span class="n">3</span></button>
     </div>
   </div>
@@ -507,22 +506,22 @@
       steps:["남은 금액 확인","수납 추가","카드 / 페이","할부 · 고운맘","최종 수납","네이버 리뷰"]
     },
     {
-      id:"naver-review", no:"03", group:"etc", badge:"b-etc", label:"리뷰 · 네이버",
+      id:"kis-toss", no:"03", group:"kis", badge:"b-kis", label:"KIS · KOCES",
+      title:"KIS · KOCES 토스프론트 튜토리얼",
+      dur:"01:41", src:"kis_toss_front_final.mp4", poster:"poster-kis-toss.jpg",
+      steps:["남은 금액 확인","수납 추가","카드 / 페이","할부 · 고운맘","카드·페이 선택","단말기 결제"]
+    },
+    {
+      id:"kis-naver", no:"04", group:"kis", badge:"b-kis", label:"KIS · KOCES",
+      title:"KIS · KOCES 네이버커넥트 튜토리얼",
+      dur:"02:10", src:"kis_naver_full_final_10mb.mp4", poster:"poster-kis-naver.jpg",
+      steps:["남은 금액 확인","수납 추가","카드 / 페이","할부 · 고운맘","카드·페이 선택","네이버 리뷰"]
+    },
+    {
+      id:"naver-review", no:"05", group:"etc", badge:"b-etc", label:"리뷰 · 네이버",
       title:"네이버 리뷰 작성 안내",
       dur:"00:37", src:"naver_review_tutorial.mp4", poster:"poster-review.jpg",
       steps:["번호 입력","문자 링크","방문 정보","리뷰 등록"]
-    },
-    {
-      id:"kis", no:"04", group:"kis", badge:"b-kis", label:"KIS",
-      title:"KIS 단말기 결제",
-      soon:true,
-      steps:["남은 금액 확인","수납 추가","카드 / 페이","할부","최종 수납"]
-    },
-    {
-      id:"koces", no:"05", group:"koces", badge:"b-koces", label:"KOCES",
-      title:"KOCES 단말기 결제",
-      soon:true,
-      steps:["남은 금액 확인","수납 추가","카드 / 페이","할부","최종 수납"]
     },
     {
       id:"cancel", no:"06", group:"etc", badge:"b-etc", label:"공통 · 취소",
