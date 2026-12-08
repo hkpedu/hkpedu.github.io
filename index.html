@@ -85,11 +85,36 @@
     mask-image:radial-gradient(130% 110% at 15% 0%, #000 25%, transparent 78%);
     pointer-events:none;
   }
+  /* ── 상단 문의 전화번호 ───────────────────────────────── */
+  .topbar{
+    position:relative;z-index:2;
+    max-width:1180px;margin:0 auto;
+    padding:calc(12px + env(safe-area-inset-top)) 18px 0;
+    display:flex;justify-content:flex-end;align-items:center;
+  }
+  .hotline{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:7px 13px 7px 11px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.07);
+    color:#fff;text-decoration:none;white-space:nowrap;
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    transition:border-color .16s ease,background .16s ease,transform .16s ease;
+  }
+  .hotline:hover{border-color:rgba(140,180,255,.6);background:rgba(255,255,255,.12);transform:translateY(-1px)}
+  .hotline:active{transform:translateY(0)}
+  .hotline svg{width:15px;height:15px;flex:0 0 auto;color:#8FB4FF}
+  .hotline .lbl{font-size:10.5px;font-weight:600;letter-spacing:.14em;color:rgba(255,255,255,.6)}
+  .hotline b{font-size:14px;font-weight:700;letter-spacing:.01em}
+  @media (min-width:820px){
+    .topbar{padding:calc(18px + env(safe-area-inset-top)) 32px 0}
+    .hotline b{font-size:15px}
+  }
   .plate-in{
     position:relative;
     max-width:1180px;
     margin:0 auto;
-    padding:calc(18px + env(safe-area-inset-top)) 18px 24px;
+    padding:14px 18px 24px;
     display:flex;
     gap:24px;
     align-items:flex-end;
@@ -143,7 +168,7 @@
   .stat.dim b{color:rgba(255,255,255,.42)}
   @media (min-width:820px){
     .stats{display:flex}
-    .plate-in{padding:calc(30px + env(safe-area-inset-top)) 32px 34px;align-items:flex-start}
+    .plate-in{padding:20px 32px 34px;align-items:flex-start}
   }
 
   /* ── 필터 탭 ──────────────────────────────────────────── */
@@ -420,6 +445,15 @@
 <body>
 
 <header class="plate">
+  <div class="topbar">
+    <a class="hotline" href="tel:01092168878" aria-label="문의 전화 010-9216-8878">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6.6 3.5h2.2l1.5 3.7-1.9 1.3a11 11 0 0 0 5.1 5.1l1.3-1.9 3.7 1.5v2.2a2.4 2.4 0 0 1-2.6 2.4A15.4 15.4 0 0 1 4.2 6.1 2.4 2.4 0 0 1 6.6 3.5z"/>
+      </svg>
+      <span class="lbl">문의</span>
+      <b class="mono">010-9216-8878</b>
+    </a>
+  </div>
   <div class="plate-in">
     <div>
       <div class="brand">
