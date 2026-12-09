@@ -7,16 +7,17 @@
 <title>한국결제시스템 단말기 교육</title>
 <style>
   :root{
+    color-scheme:light;
     --ink:#0F172A;
     --ink-2:#1E293B;
     --accent:#2563EB;
     --accent-2:#60A5FA;
-    --bg:#F6FAFF;
+    --bg:#F4F9FF;
     --surface:#FFFFFF;
     --surface-2:#EFF5FE;
     --text:#0F172A;
     --muted:#475569;
-    --faint:#7C8AA0;
+    --faint:#6E7E93;
     --line:#E2E8F0;
     --line-blue:#DBEAFE;
     --chip:#EEF4FE;
@@ -28,29 +29,6 @@
     --shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 26px -18px rgba(37,99,235,.28);
     --shadow-lift:0 2px 6px rgba(15,23,42,.05), 0 20px 42px -20px rgba(37,99,235,.36);
     --r:16px;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --ink:#E8EFFA;
-      --ink-2:#D6E2F3;
-      --bg:#0A1220;
-      --surface:#111C2E;
-      --surface-2:#17253A;
-      --text:#E8EFFA;
-      --muted:#9AACC4;
-      --faint:#77899F;
-      --line:#1F2F47;
-      --line-blue:#25405F;
-      --chip:#17263C;
-      --accent:#3B82F6;
-      --accent-2:#7AAEFF;
-      --kpn:#5B9BFF;
-      --kis:#E8934A;
-      --koces:#31BE86;
-      --etc:#9B87FF;
-      --shadow:0 1px 2px rgba(0,0,0,.5), 0 14px 34px -18px #000;
-      --shadow-lift:0 2px 6px rgba(0,0,0,.5), 0 22px 48px -20px #000;
-    }
   }
 
   *{box-sizing:border-box}
@@ -74,9 +52,9 @@
   .plate{
     position:relative;
     background:
-      radial-gradient(95% 80% at 92% 8%, rgba(31,181,138,.13) 0%, rgba(31,181,138,0) 62%),
-      radial-gradient(120% 95% at 4% -18%, #DDEFFF 0%, rgba(221,239,255,0) 60%),
-      linear-gradient(176deg,#FFFFFF 0%, #F6FBFF 34%, #EBF3FF 72%, var(--bg) 100%);
+      radial-gradient(72% 92% at 101% -4%, rgba(31,181,138,.17) 0%, rgba(31,181,138,0) 62%),
+      radial-gradient(100% 125% at 4% -32%, #D2E7FF 0%, rgba(210,231,255,0) 62%),
+      linear-gradient(178deg,#EAF4FF 0%, #F1F8FF 46%, var(--bg) 100%);
     color:var(--text);
     overflow:hidden;
   }
@@ -84,11 +62,11 @@
     content:"";
     position:absolute; inset:0;
     background-image:
-      linear-gradient(to right, rgba(37,99,235,.055) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(37,99,235,.055) 1px, transparent 1px);
+      linear-gradient(to right, rgba(37,99,235,.065) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(37,99,235,.065) 1px, transparent 1px);
     background-size:46px 46px;
-    -webkit-mask-image:radial-gradient(130% 110% at 12% 0%, #000 20%, transparent 72%);
-    mask-image:radial-gradient(130% 110% at 12% 0%, #000 20%, transparent 72%);
+    -webkit-mask-image:radial-gradient(140% 120% at 10% -6%, #000 30%, transparent 88%);
+    mask-image:radial-gradient(140% 120% at 10% -6%, #000 30%, transparent 88%);
     pointer-events:none;
   }
   .plate::after{
@@ -116,7 +94,7 @@
   .hotline:hover{border-color:#BFDBFE;box-shadow:0 2px 4px rgba(15,23,42,.05), 0 14px 26px -16px rgba(37,99,235,.6);transform:translateY(-1px)}
   .hotline:active{transform:translateY(0)}
   .hotline svg{width:15px;height:15px;flex:0 0 auto;color:var(--accent)}
-  .hotline .lbl{font-size:10.5px;font-weight:600;letter-spacing:.14em;color:#64748B}
+  .hotline .lbl{font-size:10.5px;font-weight:600;letter-spacing:.14em;color:#5B6B80}
   .hotline b{font-size:14px;font-weight:700;letter-spacing:.01em;color:#0F172A}
   @media (min-width:820px){
     .topbar{padding:calc(18px + env(safe-area-inset-top)) 32px 0}
@@ -136,7 +114,7 @@
   .brand svg{width:22px;height:22px;flex:0 0 auto;color:var(--accent)}
   .brand b{font-size:14px;font-weight:700;letter-spacing:.01em;color:#0F172A}
   .brand span{
-    font-size:10px;letter-spacing:.16em;color:#7C8AA0;
+    font-size:10px;letter-spacing:.16em;color:#6E7E93;
     border-left:1px solid var(--line-blue); padding-left:9px; margin-left:2px;
   }
   h1{
