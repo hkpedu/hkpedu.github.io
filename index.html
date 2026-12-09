@@ -199,13 +199,18 @@
     box-shadow:0 6px 16px -10px var(--accent);
   }
   .tab[aria-selected="true"] .n{background:rgba(255,255,255,.2);color:#fff}
+  @media (max-width:430px){
+    .tabs{gap:6px}
+    .tab{padding:7px 9px;font-size:12px;gap:5px}
+    .tab .n{font-size:10px;padding:1px 4px}
+  }
 
   /* ── 스테이지 ─────────────────────────────────────────── */
   .stage{padding:16px 0 0;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
   @media (min-width:940px){
     .stage{
-      grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);
-      gap:30px;align-items:start;
+      grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);
+      gap:26px;align-items:start;
     }
     .player-col{position:sticky;top:64px}
   }
@@ -280,7 +285,6 @@
   .list-head span{font-size:12px;color:var(--faint);font-family:"JetBrains Mono",monospace}
 
   .cards{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);min-width:0}
-  @media (min-width:600px) and (max-width:939px){.cards{grid-template-columns:1fr 1fr}}
 
   .card{
     appearance:none;text-align:left;width:100%;
@@ -340,12 +344,46 @@
   }
   .card .chain b{color:var(--muted);font-weight:600}
 
+  /* ── 목록 배치 ──────────────────────────────────────────
+     모바일: 썸네일 왼쪽·글 오른쪽 컴팩트 행 (스크롤 최소화)
+     태블릿: 2열 카드 (썸네일 위)
+     PC: 2×2 + 리뷰 카드는 한 줄 전체 폭 (빈烫 없이 5편 한눈에) */
+  @media (max-width:939px){
+    .card{grid-template-columns:112px minmax(0,1fr);align-items:stretch}
+    .thumb{aspect-ratio:auto;min-height:100%}
+    .card .body{padding:9px 12px 10px}
+    .card .meta{margin-bottom:4px;gap:6px}
+    .card h3{font-size:13.5px;-webkit-line-clamp:2}
+    .card .chain{margin-top:5px;-webkit-line-clamp:1}
+  }
+  @media (max-width:389px){
+    .card{grid-template-columns:96px minmax(0,1fr)}
+    .card .body{padding:8px 10px 9px}
+    .card h3{font-size:13px}
+  }
+  @media (min-width:600px) and (max-width:939px){
+    .cards{grid-template-columns:1fr 1fr;gap:12px}
+    .card{grid-template-columns:minmax(0,1fr)}
+    .thumb{aspect-ratio:16/9;min-height:0}
+    .card .body{padding:10px 12px 12px}
+    .card h3{-webkit-line-clamp:1}
+    .card .chain{-webkit-line-clamp:2}
+    .card.wide{grid-column:1 / -1;grid-template-columns:150px minmax(0,1fr)}
+    .card.wide .thumb{aspect-ratio:auto;min-height:100%}
+  }
+  @media (min-width:940px){
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+    .thumb{aspect-ratio:16/9}
+    .card h3{font-size:13.5px;-webkit-line-clamp:2}
+    .card .chain{font-size:10px;margin-top:6px;-webkit-line-clamp:1}
+    .card.wide{grid-column:1 / -1;grid-template-columns:156px minmax(0,1fr)}
+    .card.wide .thumb{aspect-ratio:auto;min-height:100%}
+    .card.wide h3{-webkit-line-clamp:1}
+    .card.wide .chain{-webkit-line-clamp:2}
+  }
+
   @media (min-width:1080px){
-    .card{grid-template-columns:144px minmax(0,1fr)}
-    .thumb{aspect-ratio:auto;min-height:100px;align-self:stretch}
     .card .body{padding:10px 12px 11px}
-    .card h3{font-size:13.5px}
-    .card .chain{font-size:10px;margin-top:6px}
   }
 
   /* ── 하단 ────────────────────────────────────────────── */
@@ -504,6 +542,7 @@
       id:"naver-review", no:"05", group:"etc", badge:"b-etc", label:"리뷰 · 네이버",
       title:"네이버 리뷰 작성 안내",
       dur:"00:37", src:"naver_review_tutorial.mp4", poster:"poster-review.jpg",
+      wide:true,
       steps:["번호 입력","문자 링크","방문 정보","리뷰 등록"]
     }
   ];
@@ -549,7 +588,7 @@
     shown.forEach(function(l){
       var card = document.createElement("button");
       card.type = "button";
-      card.className = "card" + (l.id === state.current ? " active" : "");
+      card.className = "card" + (l.wide ? " wide" : "") + (l.id === state.current ? " active" : "");
       card.setAttribute("data-id", l.id);
       card.setAttribute("aria-pressed", l.id === state.current ? "true" : "false");
 
