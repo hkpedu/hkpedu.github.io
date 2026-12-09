@@ -330,10 +330,32 @@
   .sheet h3{margin:0 30px 5px 0;font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
   .sh-sub{margin:0 0 16px;font-size:13px;line-height:1.5;color:var(--muted);letter-spacing:-.01em}
   .gd{
-    display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:12px;
+    display:grid;gap:9px;
     padding:11px;border:1px solid var(--line);border-radius:14px;background:#FBFDFF;
+    transition:border-color .16s ease, background .16s ease, box-shadow .16s ease;
   }
   .gd + .gd{margin-top:9px}
+  .gd:hover{border-color:#C7D8EE;background:#F6FAFF;box-shadow:0 4px 14px -10px rgba(15,23,42,.45)}
+  .gd-main{
+    display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:12px;
+    width:100%;padding:0;border:0;background:none;text-align:left;
+    font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .gd-main:active{transform:scale(.995)}
+  .gd-go{font-size:17px;line-height:1;color:#9BAEC5;transition:transform .16s ease,color .16s ease}
+  .gd-main:hover .gd-go{transform:translateX(2px);color:#2E6BD6}
+  .gd-chips{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .gd-chips button{
+    display:flex;align-items:center;justify-content:center;gap:5px;
+    padding:8px 6px;border:1px solid #D7E3F3;border-radius:10px;background:#fff;
+    font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.02em;color:#1D4ED8;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:background .16s ease, border-color .16s ease, transform .1s ease;
+  }
+  .gd-chips button em{font-style:normal;font-weight:700;font-size:10.5px;color:#8CA1BB}
+  .gd-chips button::before{content:"▶";font-size:8px;color:#5B8CE0}
+  .gd-chips button:hover{background:#EFF6FF;border-color:#B7D1F3}
+  .gd-chips button:active{transform:scale(.98)}
   .gd-pic{height:62px;border-radius:11px;background:var(--tile);display:grid;place-items:center;overflow:hidden}
   .gd-pic img{
     height:52px;width:54px;padding:3px;object-fit:contain;
@@ -490,7 +512,9 @@
     .sheet .x{top:16px;right:16px}
     .sheet h3{font-size:21px}
     .sh-sub{font-size:13.5px}
-    .gd{grid-template-columns:76px minmax(0,1fr);padding:13px}
+    .gd{padding:13px}
+    .gd-main{grid-template-columns:76px minmax(0,1fr) auto}
+    .gd-chips button{font-size:12.5px;padding:9px 8px}
     .gd-pic{height:70px}
     .gd-pic img{height:60px;width:62px}
     .gd-txt b{font-size:14.5px}
@@ -656,22 +680,36 @@
       <p class="sh-sub">전원을 켜고 화면을 보면 바로 알 수 있어요.</p>
 
       <div class="gd">
-        <div class="gd-pic"><img src="term-mpos1901.png" alt="KPN 단말기"></div>
-        <div class="gd-txt">
-          <b>화면이 바로 결제창으로 뜬다</b>
-          <span>KPN 단말기 · MPOS-1901AE / SCS-4200</span>
+        <button class="gd-main" type="button" data-lesson="kpn-toss" aria-label="KPN 단말기 영상 보기">
+          <span class="gd-pic"><img src="term-mpos1901.png" alt="KPN 단말기"></span>
+          <span class="gd-txt">
+            <b>화면이 바로 결제창으로 뜬다</b>
+            <span>KPN 단말기 · MPOS-1901AE / SCS-4200</span>
+          </span>
+          <span class="gd-go" aria-hidden="true">›</span>
+        </button>
+        <div class="gd-chips">
+          <button type="button" data-lesson="kpn-toss">토스프론트 영상 <em>1:21</em></button>
+          <button type="button" data-lesson="kpn-naver">네이버커넥트 영상 <em>2:25</em></button>
         </div>
       </div>
 
       <div class="gd">
-        <div class="gd-pic"><img src="term-npc1000.png" alt="KIS · KOCES 단말기"></div>
-        <div class="gd-txt">
-          <b>카드 · 페이를 고르는 창이 뜬다</b>
-          <span>KIS · KOCES · NPC-1000</span>
+        <button class="gd-main" type="button" data-lesson="kis-toss" aria-label="KIS · KOCES 단말기 영상 보기">
+          <span class="gd-pic"><img src="term-npc1000.png" alt="KIS · KOCES 단말기"></span>
+          <span class="gd-txt">
+            <b>카드 · 페이를 고르는 창이 뜬다</b>
+            <span>KIS · KOCES · NPC-1000</span>
+          </span>
+          <span class="gd-go" aria-hidden="true">›</span>
+        </button>
+        <div class="gd-chips">
+          <button type="button" data-lesson="kis-toss">토스프론트 영상 <em>1:42</em></button>
+          <button type="button" data-lesson="kis-naver">네이버커넥트 영상 <em>2:46</em></button>
         </div>
       </div>
 
-      <p class="gd-tip">화면에 메뉴가 여러 개 있고 <b>수납</b>을 눌러야 한다면 KIS · KOCES예요.</p>
+      <p class="gd-tip">화면에 메뉴가 여러 개 있고 <b>수납</b>을 눌러야 한다면 KIS · KOCES예요.<br>단말기를 고르면 그 결제 영상으로 바로 넘어가요.</p>
       <a class="btn-call mini" href="tel:01092168878">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M6.6 3.5h2.2l1.5 3.7-1.9 1.3a11 11 0 0 0 5.1 5.1l1.3-1.9 3.7 1.5v2.2a2.4 2.4 0 0 1-2.6 2.4A15.4 15.4 0 0 1 4.2 6.1 2.4 2.4 0 0 1 6.6 3.5z"/>
@@ -732,8 +770,10 @@
         {t:39.6,  n:"수납 누르기"},
         {t:48.1,  n:"단말기에서 결제"},
         {t:51.6,  n:"결제 수단별 방법"},
-        {t:80.6,  n:"리뷰 문자 보내기"},
-        {t:134.6, n:"리뷰 작성 · 등록"}
+        {t:80.6,  n:"리뷰 작성 · 등록 (번호 입력)"},
+        {t:94.6,  n:"문자 속 링크 누르기"},
+        {t:103.1, n:"리뷰 항목 고르기"},
+        {t:134.6, n:"리뷰 등록 완료"}
       ]
     },
     {
@@ -762,8 +802,10 @@
         {t:48.9,  n:"카드 결제 / 페이 결제"},
         {t:69.1,  n:"단말기에서 결제"},
         {t:72.9,  n:"결제 수단별 방법"},
-        {t:101.9, n:"리뷰 문자 보내기"},
-        {t:155.7, n:"리뷰 작성 · 등록"}
+        {t:101.9, n:"리뷰 작성 · 등록 (번호 입력)"},
+        {t:115.6, n:"문자 속 링크 누르기"},
+        {t:124.3, n:"리뷰 항목 고르기"},
+        {t:155.7, n:"리뷰 등록 완료"}
       ]
     },
     {
@@ -1037,6 +1079,18 @@
     if(lastFocus && lastFocus.focus){ lastFocus.focus(); }
   }
   document.getElementById("helpBtn").addEventListener("click", function(){ openSheet("guide"); });
+
+  /* 도움말 시트의 단말기 카드 · 영상 버튼 → 해당 영상 화면으로 바로 이동 */
+  document.querySelectorAll("[data-lesson]").forEach(function(b){
+    b.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      var l = byId(this.getAttribute("data-lesson"));
+      if(!l) return;
+      lastFocus = null;
+      closeSheet();
+      goGroup(l.group, l.id);
+    });
+  });
   troubleBtn.addEventListener("click", function(){ openSheet("trouble"); });
   sheetX.addEventListener("click", closeSheet);
   scrim.addEventListener("click", closeSheet);
