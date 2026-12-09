@@ -234,7 +234,6 @@
   .badge.b-kis{background:color-mix(in srgb,var(--kis) 15%, transparent);color:var(--kis)}
   .badge.b-koces{background:color-mix(in srgb,var(--koces) 15%, transparent);color:var(--koces)}
   .badge.b-etc{background:color-mix(in srgb,var(--etc) 14%, transparent);color:var(--etc)}
-  .badge.b-soon{background:transparent;border:1px dashed color-mix(in srgb,var(--muted) 45%, transparent);color:var(--faint)}
   .vol{font-size:10.5px;letter-spacing:.14em;color:var(--faint)}
   .dur{margin-left:auto;font-size:11.5px;color:var(--muted)}
   .now h2{
@@ -298,9 +297,6 @@
   .card:hover{transform:translateY(-1px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--text) 16%, transparent)}
   .card:active{transform:translateY(0)}
   .card.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent), var(--shadow-lift)}
-  .card.soon{cursor:default;background:var(--surface)}
-  .card.soon .thumb{filter:grayscale(.5) brightness(.92)}
-  .card.soon:hover{transform:none;box-shadow:none;border-color:var(--line)}
 
   .thumb{position:relative;aspect-ratio:16/9;background:#0B1424;overflow:hidden}
   .thumb img{display:block;width:100%;height:100%;object-fit:cover}
@@ -331,18 +327,6 @@
   .card.active .tagline{display:none}
   .card.paused .eq i{animation-play-state:paused;height:5px}
 
-  .soonart{
-    position:absolute;inset:0;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-    background:
-      linear-gradient(to right, rgba(255,255,255,.04) 1px, transparent 1px) 0 0/26px 26px,
-      linear-gradient(to bottom, rgba(255,255,255,.04) 1px, transparent 1px) 0 0/26px 26px,
-      linear-gradient(160deg,#12203A,#0A1322);
-    color:rgba(255,255,255,.42);
-  }
-  .soonart svg{width:22px;height:22px;opacity:.5}
-  .soonart span{font-size:9.5px;letter-spacing:.22em;font-family:"JetBrains Mono",monospace}
-
   .card .body{padding:11px 13px 13px;min-width:0}
   .card .meta{display:flex;align-items:center;gap:7px;margin-bottom:5px}
   .card .no{font-size:10px;letter-spacing:.1em;color:var(--faint)}
@@ -362,7 +346,6 @@
     .card .body{padding:10px 12px 11px}
     .card h3{font-size:13.5px}
     .card .chain{font-size:10px;margin-top:6px}
-    .soonart span{font-size:8.5px;letter-spacing:.14em}
   }
 
   /* ── 하단 ────────────────────────────────────────────── */
@@ -432,10 +415,10 @@
 <div class="toolbar" id="toolbar">
   <div class="wrap">
     <div class="tabs" role="tablist" aria-label="단말기 구분">
-      <button class="tab" role="tab" data-filter="all" aria-selected="true">전체 <span class="n">7</span></button>
+      <button class="tab" role="tab" data-filter="all" aria-selected="true">전체 <span class="n">5</span></button>
       <button class="tab" role="tab" data-filter="kpn" aria-selected="false">KPN <span class="n">2</span></button>
       <button class="tab" role="tab" data-filter="kis" aria-selected="false">KIS · KOCES <span class="n">2</span></button>
-      <button class="tab" role="tab" data-filter="etc" aria-selected="false">리뷰·기타 <span class="n">3</span></button>
+      <button class="tab" role="tab" data-filter="etc" aria-selected="false">리뷰·기타 <span class="n">1</span></button>
     </div>
   </div>
 </div>
@@ -470,7 +453,7 @@
     <div class="list-col">
       <div class="list-head">
         <h2>교육 영상</h2>
-        <span id="listCount">7편</span>
+        <span id="listCount">5편</span>
       </div>
       <div class="cards" id="cards"></div>
     </div>
@@ -522,18 +505,6 @@
       title:"네이버 리뷰 작성 안내",
       dur:"00:37", src:"naver_review_tutorial.mp4", poster:"poster-review.jpg",
       steps:["번호 입력","문자 링크","방문 정보","리뷰 등록"]
-    },
-    {
-      id:"cancel", no:"06", group:"etc", badge:"b-etc", label:"공통 · 취소",
-      title:"카드 결제 취소 방법",
-      soon:true,
-      steps:["승인 내역 조회","거래 선택","취소 요청","취소 확인"]
-    },
-    {
-      id:"cash", no:"07", group:"etc", badge:"b-etc", label:"공통 · 현금",
-      title:"현금결제 · 현금영수증",
-      soon:true,
-      steps:["현금 수납","현금영수증 발급","발급 확인"]
     }
   ];
 
@@ -578,16 +549,11 @@
     shown.forEach(function(l){
       var card = document.createElement("button");
       card.type = "button";
-      card.className = "card" + (l.soon ? " soon" : "") + (l.id === state.current ? " active" : "");
+      card.className = "card" + (l.id === state.current ? " active" : "");
       card.setAttribute("data-id", l.id);
-      if(!l.soon) card.setAttribute("aria-pressed", l.id === state.current ? "true" : "false");
+      card.setAttribute("aria-pressed", l.id === state.current ? "true" : "false");
 
-      var thumb = l.soon
-        ? '<div class="thumb"><div class="soonart">'
-            + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/></svg>'
-            + '<span>' + l.no + ' · SOON</span>'
-          + '</div><span class="dur mono">제작 중</span></div>'
-        : '<div class="thumb">'
+      var thumb = '<div class="thumb">'
             + '<img src="' + l.poster + '" alt="' + l.title + ' 미리보기" loading="lazy">'
             + '<span class="tagline" aria-hidden="true"><svg viewBox="0 0 10 12" fill="currentColor"><path d="M0 0l10 6-10 6z"/></svg></span>'
             + '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'
@@ -600,17 +566,12 @@
           + '<div class="meta">'
             + '<span class="badge ' + l.badge + '">' + l.label + '</span>'
             + '<span class="no mono">' + l.no + '</span>'
-            + (l.soon ? '<span class="badge b-soon" style="margin-left:auto">준비 중</span>' : '')
           + '</div>'
           + '<h3>' + l.title + '</h3>'
           + '<p class="chain"><b>' + l.steps.length + '단계</b> · ' + chain + '</p>'
         + '</div>';
 
       card.addEventListener("click", function(){
-        if(l.soon){
-          toast("아직 준비 중인 영상입니다.");
-          return;
-        }
         select(l.id, true);
       });
 
@@ -622,18 +583,16 @@
     var cards = cardsEl.querySelectorAll(".card");
     for(var i=0;i<cards.length;i++){
       var id = cards[i].getAttribute("data-id");
-      var on = id === state.current && !cards[i].classList.contains("soon");
+      var on = id === state.current;
       cards[i].classList.toggle("active", on);
-      if(!cards[i].classList.contains("soon")){
-        cards[i].setAttribute("aria-pressed", on ? "true" : "false");
-      }
+      cards[i].setAttribute("aria-pressed", on ? "true" : "false");
     }
   }
 
   /* 재생 */
   function select(id, autoplay){
     var l = byId(id);
-    if(!l || l.soon) return;
+    if(!l) return;
 
     var same = (state.current === id) && player.currentSrc;
     state.current = id;
@@ -675,10 +634,9 @@
   }
 
   function nextPlayable(id){
-    var playable = LESSONS.filter(function(l){ return !l.soon; });
-    for(var i=0;i<playable.length;i++){
-      if(playable[i].id === id){
-        return playable[(i+1) % playable.length];
+    for(var i=0;i<LESSONS.length;i++){
+      if(LESSONS[i].id === id){
+        return LESSONS[(i+1) % LESSONS.length];
       }
     }
     return null;
@@ -730,7 +688,7 @@
   /* 시작: 목록을 먼저 그리고, 마지막에 보던 영상이 있으면 그걸 준비 */
   render();
   var start = byId(lastId);
-  select(start && !start.soon ? start.id : "kpn-toss", false);
+  select(start ? start.id : "kpn-toss", false);
   onScroll();
 })();
 </script>
