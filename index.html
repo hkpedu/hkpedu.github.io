@@ -149,6 +149,8 @@
   .solo .tx b{font-size:13.5px;font-weight:700;letter-spacing:-.02em;color:var(--ink-2)}
   .solo .tx span{font-size:11px;color:var(--faint);letter-spacing:-.01em}
   .solo .ar{margin-left:auto;font-size:18px;line-height:1;color:#B4C1D2;padding-left:6px}
+  .solo-pair{display:grid;gap:12px;margin:12px 0 0}
+  .solo-pair .solo{margin:0;max-width:none}
 
   .hint{
     display:flex;align-items:center;justify-content:center;gap:6px;
@@ -434,6 +436,8 @@
     .pick-txt .go{margin-top:5px;font-size:12.5px}
     .dash{height:58px;max-width:520px;margin:22px auto 0;font-size:15px}
     .solo{max-width:520px;margin:12px auto 0;padding:15px}
+    .solo-pair{grid-template-columns:1fr 1fr;gap:14px;max-width:760px;margin:14px auto 0}
+    .solo-pair .solo{max-width:none;margin:0;padding:15px 16px}
     .solo .tx b{font-size:14px}
     .solo .tx span{font-size:11.5px}
     .hint{margin-top:22px;font-size:12.5px}
@@ -581,18 +585,33 @@
         어떤 건지 모르겠어요
       </button>
 
-      <button class="solo" type="button" id="reviewBtn">
-        <span class="ic" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 11.5a7.5 7.5 0 0 1-11 6.7L4 19.5l1.4-4.3A7.5 7.5 0 1 1 20 11.5z"/><path d="M9 11.5h.01M12 11.5h.01M15 11.5h.01"/>
-          </svg>
-        </span>
-        <span class="tx">
-          <b>네이버 리뷰 작성 안내만 볼게요</b>
-          <span>결제 후 리뷰 남기는 방법 · 37초</span>
-        </span>
-        <span class="ar" aria-hidden="true">›</span>
-      </button>
+      <div class="solo-pair">
+        <button class="solo" type="button" id="cashBtn">
+          <span class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3.5h12v17l-3-1.8-3 1.8-3-1.8-3 1.8z"/><path d="M9 8h6"/><path d="M9 11.5h6"/><path d="M9 15h3.5"/>
+            </svg>
+          </span>
+          <span class="tx">
+            <b>현금영수증 결제 방법</b>
+            <span>KPN · KIS · KOCES 공통 · 1분 31초</span>
+          </span>
+          <span class="ar" aria-hidden="true">›</span>
+        </button>
+
+        <button class="solo" type="button" id="reviewBtn">
+          <span class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 11.5a7.5 7.5 0 0 1-11 6.7L4 19.5l1.4-4.3A7.5 7.5 0 1 1 20 11.5z"/><path d="M9 11.5h.01M12 11.5h.01M15 11.5h.01"/>
+            </svg>
+          </span>
+          <span class="tx">
+            <b>네이버 리뷰 작성 안내만 볼게요</b>
+            <span>결제 후 리뷰 남기는 방법 · 37초</span>
+          </span>
+          <span class="ar" aria-hidden="true">›</span>
+        </button>
+      </div>
 
       <p class="hint">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -809,6 +828,24 @@
       ]
     },
     {
+      id:"cash-receipt", group:"cash", gname:"KPN · KIS · KOCES 공통", sub:"",
+      title:"현금영수증 결제 방법",
+      dur:91, src:"cash_receipt_final.mp4", poster:"poster-cash-receipt.jpg",
+      steps:[
+        {t:8.05,  n:"남은 금액 확인"},
+        {t:12.90, n:"수납 추가"},
+        {t:20.85, n:"단말기 결제 탭 · 현금/계좌이체"},
+        {t:34.55, n:"소비자 소득공제 (개인)"},
+        {t:39.40, n:"신분확인번호 확인"},
+        {t:44.85, n:"다른 번호로 수정"},
+        {t:50.80, n:"사업자 지출증빙"},
+        {t:59.55, n:"자진발급제도"},
+        {t:71.35, n:"상세결제수단 선택"},
+        {t:76.40, n:"수납 클릭"},
+        {t:80.55, n:"결제 완료"}
+      ]
+    },
+    {
       id:"review", group:"review", gname:"리뷰", sub:"",
       title:"네이버 리뷰 작성 안내",
       dur:36.77, src:"naver_review_tutorial.mp4", poster:"poster-review.jpg",
@@ -821,7 +858,7 @@
     }
   ];
 
-  var ORDER = ["kpn-toss","kpn-naver","kis-toss","kis-naver","review"];
+  var ORDER = ["kpn-toss","kpn-naver","kis-toss","kis-naver","cash-receipt","review"];
 
   var sPick   = document.getElementById("s-pick");
   var sWatch  = document.getElementById("s-watch");
@@ -915,10 +952,11 @@
   function setLesson(l){
     state.lesson = l;
 
-    gBadge.textContent = l.gname;
+    gBadge.textContent = l.group === "cash" ? "공통" : l.gname;
     gBadge.style.display = l.group === "review" ? "none" : "";
     vTitle.textContent = l.title;
-    vMeta.textContent = durLabel(l.dur) + " · 단계를 누르면 그 장면으로 이동해요";
+    vMeta.textContent = (l.group === "cash" ? "KPN · KIS · KOCES 공통 · " : "")
+      + durLabel(l.dur) + " · 단계를 누르면 그 장면으로 이동해요";
 
     v.poster = l.poster;
     v.src = l.src;
@@ -935,7 +973,7 @@
 
     var nx = nextOf(l);
     nextBtn.textContent = !nx ? "단말기 다시 고르기 ›"
-      : (l.group === "review" ? "다음 영상 ›"
+      : (l.group === "review" || l.group === "cash" ? "다음 영상 ›"
       : (nx.group === l.group ? "다음 영상 ›" : "다음 단말기 ›"));
 
     if(!sWatch.hidden){ window.scrollTo(0,0); }
@@ -1061,6 +1099,9 @@
   }
   document.getElementById("reviewBtn").addEventListener("click", function(){
     goGroup("review");
+  });
+  document.getElementById("cashBtn").addEventListener("click", function(){
+    goGroup("cash");
   });
 
   /* ── 바텀시트 / 모달 ─────────────────────────── */
