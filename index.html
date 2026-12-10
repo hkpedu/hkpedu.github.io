@@ -208,10 +208,43 @@
   .bigplay svg{width:21px;height:21px;margin-left:3px}
   .player.playing .bigplay{opacity:0;transform:translate(-50%,-50%) scale(.86);pointer-events:none}
 
+  /* 자막 바 — 영상 바로 아래(플레이어 안쪽)에 두어 화면 속 버튼을 가리지 않는다 */
+  .subbar{
+    display:flex;align-items:center;justify-content:center;
+    min-height:calc(2 * 1.5em);
+    padding:7px 12px 8px;
+    background:#0A1422;
+    border-top:1px solid rgba(255,255,255,.07);
+    color:#F4F8FF;
+    font-size:14px;line-height:1.5;letter-spacing:-.01em;
+    text-align:center;text-wrap:balance;
+  }
+  .subbar[hidden]{display:none}
+  .subbar span{display:block;max-width:100%}
+
   .ctrl{
     padding:6px 12px 9px;
     background:#0D1726;
     display:flex;flex-direction:column;gap:4px;
+  }
+  .langrow{display:flex;align-items:center;gap:9px;margin-top:2px}
+  .langlab{flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:rgba(255,255,255,.5)}
+  .langsel{
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;
+    flex:1 1 auto;min-width:0;padding:3px;border-radius:10px;
+    background:rgba(255,255,255,.09);
+    box-shadow:0 0 0 1px rgba(255,255,255,.06) inset;
+  }
+  .langsel button{
+    height:31px;padding:0 2px;border:0;border-radius:7px;background:transparent;
+    color:rgba(255,255,255,.7);
+    font-size:12px;font-weight:800;letter-spacing:-.03em;
+    white-space:nowrap;cursor:pointer;
+    transition:background .16s ease, color .16s ease, box-shadow .16s ease;
+  }
+  .langsel button[aria-checked="true"]{
+    background:#fff;color:#1D4ED8;
+    box-shadow:0 1px 2px rgba(0,0,0,.22), 0 3px 8px -6px rgba(0,0,0,.6);
   }
   .crow{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .ptime{font-size:11px;color:rgba(255,255,255,.9);letter-spacing:.03em}
@@ -468,6 +501,9 @@
     .col-r{min-width:0;position:sticky;top:88px}
 
     .player{border-radius:20px}
+    .subbar{font-size:15.5px;padding:9px 14px 10px}
+    .langrow{gap:11px}
+    .langsel button{height:30px;font-size:12px}
     .bigplay{width:72px;height:72px}
     .bigplay svg{width:24px;height:24px}
     .ctrl{padding:8px 14px 11px}
@@ -486,6 +522,11 @@
     .steps .tm{font-size:12px}
 
     .dockbar-two{margin-top:14px;grid-template-columns:1fr 1.18fr}
+  }
+
+  /* 아주 좁은 폰(390px 미만): 자막이 세 줄로 늘어나지 않게 글자를 조금 줄임 */
+  @media (max-width:389px){
+    .subbar{font-size:13.5px;padding-left:10px;padding-right:10px}
   }
 
   /* 중간 폭(769~940px): 카드 3열이 좁아져도 단말기 그림이 잘리지 않게 */
@@ -665,6 +706,7 @@
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>
               </button>
             </div>
+            <div class="subbar" id="subbar" hidden><span id="subTxt"></span></div>
             <div class="ctrl">
               <div class="phit" id="pTrack" role="slider" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
                 <div class="ptrack"><i id="pFill"></i></div>
@@ -672,6 +714,10 @@
               <div class="crow">
                 <span class="ptime mono" id="pTime">0:00 / 0:00</span>
                 <button class="rate" type="button" id="rateBtn" aria-pressed="false">0.75배속</button>
+              </div>
+              <div class="langrow">
+                <span class="langlab">자막</span>
+                <div class="langsel" id="langSel" role="radiogroup" aria-label="자막 언어"></div>
               </div>
             </div>
           </div>
@@ -871,6 +917,46 @@
 
   var ORDER = ["kpn-toss","kpn-naver","kis-toss","kis-naver","cash-receipt","review"];
 
+  /* ── 자막 대본 (영상별 · 언어별 [시작, 끝, 문장]) ───────── */
+  var SUBS = {
+    "kpn-toss": {
+      ko: [[0.0,4.8,"카드 결제, 이렇게 하세요. 닥터팔레트 연동 결제입니다."],[4.8,7.9,"수납내역 화면에서 시작합니다."],[7.9,12.1,"남은 금액이 받을 금액과 같은지 확인하세요."],[12.1,17.1,"파란 카드 모양의 수납 추가를 누릅니다."],[17.1,20.1,"아래 네 가지만 확인하고 수납하세요."],[20.1,24.1,"맨 왼쪽 단말기 결제 탭이 선택돼 있어야 합니다."],[24.1,28.1,"카드 페이가 파란색으로 켜져 있으면 됩니다."],[28.1,33.1,"오만 원 이상이면 할부 개월 수를 맞춰 주세요."],[33.1,39.1,"고운맘 카드는 할부 목록 맨 아래, 임산부 바우처를 고릅니다."],[39.1,43.9,"금액이 맞는지 보고, 오른쪽 아래 수납을 누릅니다."],[43.9,47.8,"여기까지 하면 단말기 화면이 켜집니다."],[47.8,51.1,"이제 환자분이 직접 결제하는 단계입니다."],[51.1,56.1,"실물 카드는 화면 아래 카드 홈에 끝까지 꽂아 둡니다."],[56.1,61.1,"삼성페이는 휴대폰을 단말기 오른쪽 홈에 대 주세요."],[61.1,66.1,"애플페이는 결제 금액과 토스 페이스페이 사이에 대 주세요."],[66.1,71.1,"페이스페이는 토스 페이스페이를 누르고 얼굴을 비춥니다."],[71.1,75.9,"큐알 결제를 누르고, 큐알이나 바코드를 스캔합니다."],[75.9,81.0,"남은 금액 확인부터 단말기 결제까지, 이 순서만 기억하세요."]],
+      en: [[0.0,4.8,"Let's take a card payment. This is Dr. Palette linked payment."],[4.8,7.9,"Start on the payment list screen."],[7.9,12.1,"Check the balance due matches the amount to collect."],[12.1,17.1,"Tap the blue card-shaped Add payment button."],[17.1,20.1,"Check just the four items below, then receive payment."],[20.1,24.1,"The leftmost Card terminal tab must be selected."],[24.1,28.1,"Card / Pay should be switched on in blue."],[28.1,33.1,"For 50,000 won or more, set the installment months."],[33.1,39.1,"Gounmom Card: pick Maternity voucher at the bottom of the list."],[39.1,43.9,"Check the amount, then press Receive payment at the bottom right."],[43.9,47.8,"Now the card terminal screen switches on."],[47.8,51.1,"Now the patient completes the payment."],[51.1,56.1,"Insert a physical card fully into the slot below the screen."],[56.1,61.1,"Samsung Pay: hold the phone to the slot on the right."],[61.1,66.1,"Apple Pay: hold the phone between the amount and Toss Face Pay."],[66.1,71.1,"Face Pay: tap Toss Face Pay and show the face."],[71.1,75.9,"Tap QR payment, then scan the QR code or barcode."],[75.9,81.0,"From balance check to terminal payment, just remember this order."]],
+      zh: [[0.0,4.8,"刷卡收款这样操作。这是Dr.Palette联动支付。"],[4.8,7.9,"从收费明细画面开始。"],[7.9,12.1,"确认剩余金额与应收金额一致。"],[12.1,17.1,"点击蓝色卡片形状的“添加收费”。"],[17.1,20.1,"确认下面四项即可收费。"],[20.1,24.1,"必须选中最左边的“终端支付”标签。"],[24.1,28.1,"银行卡·快捷支付显示为蓝色即可。"],[28.1,33.1,"5万韩元以上时，请设置分期期数。"],[33.1,39.1,"Gounmom卡：在分期列表最下方选择“孕妇补贴”。"],[39.1,43.9,"确认金额后，点击右下角的“收费”。"],[43.9,47.8,"做到这里，终端画面就会亮起。"],[47.8,51.1,"接下来由患者本人完成支付。"],[51.1,56.1,"实体卡插到屏幕下方的卡槽，插到底。"],[56.1,61.1,"Samsung Pay请将手机贴近终端右侧。"],[61.1,66.1,"Apple Pay请贴在金额与Toss刷脸支付之间。"],[66.1,71.1,"刷脸支付：点击Toss刷脸支付并对准脸部。"],[71.1,75.9,"点击二维码支付，扫描二维码或条形码。"],[75.9,81.0,"从确认剩余金额到终端支付，记住这个顺序就好。"]],
+      ja: [[0.0,4.8,"カード決済のやり方です。Dr.Palette連携決済です。"],[4.8,7.9,"会計一覧画面から始めます。"],[7.9,12.1,"残額が請求金額と一致するか確認します。"],[12.1,17.1,"青いカード型の「会計を追加」を押します。"],[17.1,20.1,"下の4点だけ確認して会計します。"],[20.1,24.1,"一番左の「端末決済」タブが選ばれている必要があります。"],[24.1,28.1,"カード・ペイが青く点灯していればOKです。"],[28.1,33.1,"5万ウォン以上のときは分割回数を合わせます。"],[33.1,39.1,"コウンマムカードは分割リストの一番下、「妊婦バウチャー」を選びます。"],[39.1,43.9,"金額を確認して、右下の「会計」を押します。"],[43.9,47.8,"ここまでで端末の画面が点きます。"],[47.8,51.1,"ここからは患者さん自身が支払います。"],[51.1,56.1,"実物カードは画面下の差込口に最後まで差し込みます。"],[56.1,61.1,"Samsung Payはスマホを端末の右側に当てます。"],[61.1,66.1,"Apple Payは金額とTossフェイスペイの間にかざします。"],[66.1,71.1,"フェイスペイはTossフェイスペイを押して顔を映します。"],[71.1,75.9,"QR決済を押して、QRコードやバーコードをスキャンします。"],[75.9,81.0,"残額確認から端末決済まで、この順番だけ覚えてください。"]]
+    },
+    "kpn-naver": {
+      ko: [[0.0,5.05,"카드 결제, 이렇게 하세요. 네이버 커넥트 결제입니다."],[5.05,8.05,"수납내역 화면에서 시작합니다."],[8.05,12.55,"남은 금액이 받을 금액과 같은지 확인하세요."],[12.55,17.55,"파란 카드 모양의 수납 추가를 누릅니다."],[17.55,20.55,"확인하고 바로 수납하세요."],[20.55,24.55,"맨 왼쪽 단말기 결제 탭을 확인하세요."],[24.55,28.55,"카드 페이가 파란색으로 켜져 있으면 됩니다."],[28.55,33.55,"오만 원 이상이면 할부 개월 수를 맞춰 주세요."],[33.55,39.55,"고운맘 카드는 할부 목록 맨 아래, 임산부 바우처를 고릅니다."],[39.55,44.05,"금액이 맞는지 보고, 오른쪽 아래 수납을 누릅니다."],[44.05,48.05,"여기까지 하면 단말기 화면이 켜집니다."],[48.05,51.55,"이제 환자분이 직접 결제합니다."],[51.55,56.55,"실물 카드는 카드 모양 홈에 끝까지 넣어 둡니다."],[56.55,61.55,"삼성페이는 휴대폰 윗부분을 표시된 곳에 대 주세요."],[61.55,66.55,"애플페이도 같은 자리에 대 주세요."],[66.55,71.55,"페이스사인을 누르고 얼굴을 비춥니다."],[71.55,76.55,"간편 결제를 누르고, 큐알이나 바코드를 스캔합니다."],[76.55,80.55,"결제가 끝나면 리뷰 화면이 나옵니다."],[80.55,85.55,"숫자 키로 환자분 휴대폰 번호를 입력합니다."],[85.55,90.55,"번호를 확인하고 보내기를 누릅니다."],[90.55,94.55,"환자분 휴대폰으로 리뷰 문자가 갑니다."],[94.55,99.55,"문자 속 자세한 방문 경험 링크를 누릅니다."],[99.55,103.05,"리뷰 화면이 열립니다."],[103.05,107.55,"어떻게 이용하셨는지 둘 중 하나를 고릅니다."],[107.55,112.05,"기다린 시간을 골라 주세요."],[112.05,117.05,"마음에 들면 이런 곳 좋아요를 눌러 주세요."],[117.05,121.55,"다음 화면으로 넘어갑니다."],[121.55,125.05,"사진과 리뷰를 남깁니다."],[125.05,130.05,"더하기를 눌러 사진을 올립니다."],[130.05,134.55,"방문 후기를 적어 주세요."],[134.55,139.05,"등록을 누르면 리뷰가 등록되고 끝납니다."],[139.05,143.07,"데스크는 수납까지, 환자분은 결제와 리뷰까지."],[143.07,145.0,"이 순서만 기억하세요."]],
+      en: [[0.0,5.05,"Let's take a card payment. This is Naver Connect payment."],[5.05,8.05,"Start on the payment list screen."],[8.05,12.55,"Check the balance due matches the amount to collect."],[12.55,17.55,"Tap the blue card-shaped Add payment button."],[17.55,20.55,"Check the items, then receive payment."],[20.55,24.55,"Check the leftmost Card terminal tab."],[24.55,28.55,"Card / Pay should be switched on in blue."],[28.55,33.55,"For 50,000 won or more, set the installment months."],[33.55,39.55,"Gounmom Card: pick Maternity voucher at the bottom of the list."],[39.55,44.05,"Check the amount, then press Receive payment at the bottom right."],[44.05,48.05,"Now the card terminal screen switches on."],[48.05,51.55,"Now the patient pays."],[51.55,56.55,"Insert a physical card fully into the card-shaped slot."],[56.55,61.55,"Samsung Pay: touch the top of the phone to the marked spot."],[61.55,66.55,"Apple Pay: hold it in the same spot."],[66.55,71.55,"Face Sign: tap it and show the face."],[71.55,76.55,"Tap Simple pay, then scan the QR code or barcode."],[76.55,80.55,"When payment is done, the review screen appears."],[80.55,85.55,"Enter the patient's mobile number on the keypad."],[85.55,90.55,"Check the number, then press Send."],[90.55,94.55,"A review text message goes to the patient's phone."],[94.55,99.55,"In the message, tap the visit experience link."],[99.55,103.05,"The review page opens."],[103.05,107.55,"Choose one of the two options for how they visited."],[107.55,112.05,"Pick the waiting time."],[112.05,117.05,"If they liked it, tap I like this place."],[117.05,121.55,"Move on to the next screen."],[121.55,125.05,"Add a photo and a review."],[125.05,130.05,"Tap plus to upload a photo."],[130.05,134.55,"Write a short visit review."],[134.55,139.05,"Press Register and the review is posted."],[139.05,143.29,"The desk handles up to checkout; the patient pays and reviews."],[143.29,145.0,"Just remember this order."]],
+      zh: [[0.0,5.05,"刷卡收款这样操作。这是Naver Connect支付。"],[5.05,8.05,"从收费明细画面开始。"],[8.05,12.55,"确认剩余金额与应收金额一致。"],[12.55,17.55,"点击蓝色卡片形状的“添加收费”。"],[17.55,20.55,"确认后直接点击收费。"],[20.55,24.55,"确认最左边的“终端支付”标签。"],[24.55,28.55,"银行卡·快捷支付显示为蓝色即可。"],[28.55,33.55,"5万韩元以上时，请设置分期期数。"],[33.55,39.55,"Gounmom卡：在分期列表最下方选择“孕妇补贴”。"],[39.55,44.05,"确认金额后，点击右下角的“收费”。"],[44.05,48.05,"做到这里，终端画面就会亮起。"],[48.05,51.55,"接下来由患者本人支付。"],[51.55,56.55,"实体卡插到卡片形状的卡槽，插到底。"],[56.55,61.55,"Samsung Pay请将手机上半部分贴近标记处。"],[61.55,66.55,"Apple Pay也贴在同一个位置。"],[66.55,71.55,"点击刷脸支付（Face Sign）并对准脸部。"],[71.55,76.55,"点击快捷支付，扫描二维码或条形码。"],[76.55,80.55,"支付结束后会出现评价画面。"],[80.55,85.55,"用数字键输入患者的手机号。"],[85.55,90.55,"确认号码后点击发送。"],[90.55,94.55,"患者的手机将收到评价短信。"],[94.55,99.55,"点击短信中的就诊体验链接。"],[99.55,103.05,"评价页面打开。"],[103.05,107.55,"选择就诊方式（两者之一）。"],[107.55,112.05,"选择等待时间。"],[112.05,117.05,"满意的话请点击“喜欢这里”。"],[117.05,121.55,"进入下一个画面。"],[121.55,125.05,"上传照片并写评价。"],[125.05,130.05,"点击加号上传照片。"],[130.05,134.55,"写一下就诊感受。"],[134.55,139.05,"点击“注册”即可完成评价。"],[139.05,142.94,"前台负责收费，患者负责支付和评价。"],[142.94,145.0,"记住这个顺序就好。"]],
+      ja: [[0.0,5.05,"カード決済のやり方です。Naver Connect決済です。"],[5.05,8.05,"会計一覧画面から始めます。"],[8.05,12.55,"残額が請求金額と一致するか確認します。"],[12.55,17.55,"青いカード型の「会計を追加」を押します。"],[17.55,20.55,"確認してすぐ会計します。"],[20.55,24.55,"一番左の「端末決済」タブを確認します。"],[24.55,28.55,"カード・ペイが青く点灯していればOKです。"],[28.55,33.55,"5万ウォン以上のときは分割回数を合わせます。"],[33.55,39.55,"コウンマムカードは分割リストの一番下、「妊婦バウチャー」を選びます。"],[39.55,44.05,"金額を確認して、右下の「会計」を押します。"],[44.05,48.05,"ここまでで端末の画面が点きます。"],[48.05,51.55,"ここからは患者さんが支払います。"],[51.55,56.55,"実物カードはカード型の差込口に最後まで差し込みます。"],[56.55,61.55,"Samsung Payはスマホの上部を表示された場所に当てます。"],[61.55,66.55,"Apple Payも同じ場所に当てます。"],[66.55,71.55,"フェイスサインを押して顔を映します。"],[71.55,76.55,"かんたん決済を押して、QRやバーコードをスキャンします。"],[76.55,80.55,"決済が終わるとレビュー画面が出ます。"],[80.55,85.55,"数字キーで患者さんの携帯番号を入力します。"],[85.55,90.55,"番号を確認して送信を押します。"],[90.55,94.55,"患者さんのスマホにレビューのSMSが届きます。"],[94.55,99.55,"SMS内の来院体験リンクを押します。"],[99.55,103.05,"レビュー画面が開きます。"],[103.05,107.55,"利用方法を2つから1つ選びます。"],[107.55,112.05,"待ち時間を選びます。"],[112.05,117.05,"気に入ったら「こんなところが好き」を押します。"],[117.05,121.55,"次の画面に進みます。"],[121.55,125.05,"写真とレビューを残します。"],[125.05,130.05,"プラスを押して写真を上げます。"],[130.05,134.55,"来院の感想を書きます。"],[134.55,139.05,"登録を押すとレビューが投稿され完了です。"],[139.05,142.69,"会計までは受付、支払いとレビューは患者さん。"],[142.69,145.0,"この順番だけ覚えてください。"]]
+    },
+    "kis-toss": {
+      ko: [[0.0,5.0,"카드 결제, 이렇게 하세요. 토스프론트 결제입니다."],[5.0,8.0,"수납내역 화면에서 시작합니다."],[8.0,12.6,"남은 금액이 받을 금액과 같은지 확인하세요."],[12.6,17.5,"파란 카드 모양의 수납 추가를 누릅니다."],[17.5,19.75,"네 가지만 확인하고 수납하세요."],[20.8,24.6,"맨 왼쪽 단말기 결제 탭을 확인하세요."],[24.6,28.55,"카드 페이가 파란색으로 켜져 있으면 됩니다."],[28.55,33.5,"오만 원 이상이면 할부 개월 수를 맞춰 주세요."],[33.5,38.75,"고운맘 카드는 할부 목록 맨 아래, 임산부 바우처를 고릅니다."],[39.75,44.5,"금액이 맞는지 보고, 오른쪽 아래 수납을 누릅니다."],[44.5,47.75,"수납을 누르면 결제 방법을 고르는 창이 뜹니다."],[48.85,52.75,"실물 카드, 삼성페이, 애플페이는 카드 결제입니다."],[53.85,58.0,"QR, 바코드, 페이스페이는 페이 결제입니다."],[58.0,61.77,"카드 결제는 실물 카드, 삼성페이, 애플페이."],[61.77,65.38,"페이 결제는 QR·바코드와 페이스페이입니다."],[65.38,69.0,"잘못 누르면 결제가 되지 않으니 확인하세요."],[69.0,72.5,"환자분이 직접 결제합니다."],[72.5,77.55,"실물 카드는 화면 아래 카드 모양 홈에 꽂아 둡니다."],[77.55,81.75,"삼성페이는 휴대폰을 단말기 오른쪽 홈에 대 주세요."],[82.65,86.75,"애플페이는 결제 금액과 페이스페이 사이에 대세요."],[87.65,92.5,"페이스페이는 토스 페이스페이를 누르고 얼굴을 비춥니다."],[92.5,97.0,"QR 결제를 누르고, QR이나 바코드를 스캔합니다."],[97.0,102.0,"수납까지는 데스크, 결제는 환자분. 이 순서만 기억하세요."]],
+      en: [[0.0,5.0,"Let's take a card payment. This is Toss Front payment."],[5.0,8.0,"Start on the payment list screen."],[8.0,12.6,"Check the balance due matches the amount to collect."],[12.6,17.5,"Tap the blue card-shaped Add payment button."],[17.5,19.75,"Check just the four items below, then receive payment."],[20.8,24.6,"Check the leftmost Card terminal tab."],[24.6,28.55,"Card / Pay should be switched on in blue."],[28.55,33.5,"For 50,000 won or more, set the installment months."],[33.5,38.75,"Gounmom Card: pick Maternity voucher at the bottom of the list."],[39.75,44.5,"Check the amount, then press Receive payment at the bottom right."],[44.5,47.75,"Pressing Receive payment opens the payment method window."],[48.85,52.75,"Physical card, Samsung Pay and Apple Pay are Card payment."],[53.85,58.0,"QR, barcode and Face Pay are Pay payment."],[58.0,62.3,"Card payment: physical card, Samsung Pay, Apple Pay."],[62.3,65.53,"Pay payment: QR / barcode and Face Pay."],[65.53,69.0,"The wrong one fails the payment, so check."],[69.0,72.5,"Now the patient pays."],[72.5,77.55,"Insert the physical card into the card slot below the screen."],[77.55,81.75,"Samsung Pay: hold the phone to the right side of the terminal."],[82.65,86.75,"Apple Pay: hold it between the amount and Face Pay."],[87.65,92.5,"Face Pay: tap Toss Face Pay and show the face."],[92.5,97.0,"Tap QR payment, then scan the QR code or barcode."],[97.0,102.0,"Up to checkout is the desk's job; the patient pays."]],
+      zh: [[0.0,5.0,"刷卡收款这样操作。这是Toss Front支付。"],[5.0,8.0,"从收费明细画面开始。"],[8.0,12.6,"确认剩余金额与应收金额一致。"],[12.6,17.5,"点击蓝色卡片形状的“添加收费”。"],[17.5,19.75,"确认下面四项即可收费。"],[20.8,24.6,"确认最左边的“终端支付”标签。"],[24.6,28.55,"银行卡·快捷支付显示为蓝色即可。"],[28.55,33.5,"5万韩元以上时，请设置分期期数。"],[33.5,38.75,"Gounmom卡：在分期列表最下方选择“孕妇补贴”。"],[39.75,44.5,"确认金额后，点击右下角的“收费”。"],[44.5,47.75,"点击收费后会弹出选择支付方式的窗口。"],[48.85,52.75,"实体卡、Samsung Pay、Apple Pay属于“刷卡支付”。"],[53.85,58.0,"二维码、条形码、刷脸支付属于“扫码支付”。"],[58.0,63.25,"刷卡支付：实体卡、Samsung Pay、Apple Pay。"],[63.25,66.29,"扫码支付：二维码·条形码和刷脸支付。"],[66.29,69.0,"选错就无法完成支付，请注意确认。"],[69.0,72.5,"由患者本人支付。"],[72.5,77.55,"实体卡插到屏幕下方的卡形卡槽。"],[77.55,81.75,"Samsung Pay请将手机贴近终端右侧。"],[82.65,86.75,"Apple Pay请贴在金额与刷脸支付之间。"],[87.65,92.5,"刷脸支付：点击Toss刷脸支付并对准脸部。"],[92.5,97.0,"点击二维码支付，扫描二维码或条形码。"],[97.0,102.0,"收费由前台完成，支付由患者完成。"]],
+      ja: [[0.0,5.0,"カード決済のやり方です。Tossフロント決済です。"],[5.0,8.0,"会計一覧画面から始めます。"],[8.0,12.6,"残額が請求金額と一致するか確認します。"],[12.6,17.5,"青いカード型の「会計を追加」を押します。"],[17.5,19.75,"下の4点だけ確認して会計します。"],[20.8,24.6,"一番左の「端末決済」タブを確認します。"],[24.6,28.55,"カード・ペイが青く点灯していればOKです。"],[28.55,33.5,"5万ウォン以上のときは分割回数を合わせます。"],[33.5,38.75,"コウンマムカードは分割リストの一番下、「妊婦バウチャー」を選びます。"],[39.75,44.5,"金額を確認して、右下の「会計」を押します。"],[44.5,47.75,"会計を押すと支払い方法を選ぶ画面が出ます。"],[48.85,52.75,"実物カード・Samsung Pay・Apple Payは「カード決済」です。"],[53.85,58.0,"QR・バーコード・フェイスペイは「ペイ決済」です。"],[58.0,62.73,"カード決済は実物カード・Samsung Pay・Apple Pay。"],[62.73,65.94,"ペイ決済はQR・バーコードとフェイスペイです。"],[65.94,69.0,"間違えると決済できないので確認してください。"],[69.0,72.5,"患者さんが支払います。"],[72.5,77.55,"実物カードは画面下のカード型差込口に差し込みます。"],[77.55,81.75,"Samsung Payはスマホを端末の右側に当てます。"],[82.65,86.75,"Apple Payは決済金額とフェイスペイの間に当てます。"],[87.65,92.5,"フェイスペイはTossフェイスペイを押して顔を映します。"],[92.5,97.0,"QR決済を押してQRやバーコードをスキャンします。"],[97.0,102.0,"会計までは受付、支払いは患者さん。"]]
+    },
+    "kis-naver": {
+      ko: [[0.0,5.0,"카드 결제, 이렇게 하세요. 네이버 커넥트 결제입니다."],[5.0,8.0,"수납내역 화면에서 시작합니다."],[8.0,12.6,"남은 금액이 받을 금액과 같은지 확인하세요."],[12.6,17.5,"파란 카드 모양의 수납 추가를 누릅니다."],[17.5,19.75,"네 가지만 확인하고 수납하세요."],[20.8,24.6,"맨 왼쪽 단말기 결제 탭을 확인하세요."],[24.6,28.55,"카드 페이가 파란색으로 켜져 있으면 됩니다."],[28.55,33.5,"오만 원 이상이면 할부 개월 수를 맞춰 주세요."],[33.5,38.75,"고운맘 카드는 할부 목록 맨 아래, 임산부 바우처를 고릅니다."],[39.75,44.5,"금액이 맞는지 보고, 오른쪽 아래 수납을 누릅니다."],[44.5,47.75,"수납을 누르면 결제 방법을 고르는 창이 뜹니다."],[48.85,52.75,"실물 카드, 삼성페이, 애플페이는 카드 결제입니다."],[53.85,58.0,"QR, 바코드, 페이스사인은 페이 결제입니다."],[58.0,61.77,"카드 결제는 실물 카드, 삼성페이, 애플페이."],[61.77,65.38,"페이 결제는 QR·바코드와 페이스사인입니다."],[65.38,69.0,"잘못 누르면 결제가 되지 않으니 확인하세요."],[69.0,71.75,"환자분이 직접 결제합니다."],[72.85,76.75,"실물 카드는 카드 모양 홈에 끝까지 넣어 둡니다."],[77.9,81.75,"삼성페이는 휴대폰 윗부분을 표시된 곳에 대 주세요."],[82.9,86.75,"애플페이도 같은 자리에 대 주세요."],[87.95,91.75,"페이스사인을 누르고 얼굴을 비춥니다."],[92.85,97.5,"간편 결제를 누르고, QR이나 바코드를 스캔합니다."],[97.5,100.75,"결제가 끝나면 리뷰 화면이 나옵니다."],[101.8,105.75,"숫자 키로 환자분 휴대폰 번호를 입력합니다."],[107.25,110.55,"번호를 확인하고 보내기를 누릅니다."],[111.5,115.5,"환자분 휴대폰으로 리뷰 문자가 갑니다."],[115.5,120.5,"문자 속 자세한 방문 경험 링크를 누릅니다."],[120.5,123.25,"리뷰 화면이 열립니다."],[124.3,127.75,"어떻게 이용하셨는지 둘 중 하나를 고릅니다."],[128.75,132.25,"기다린 시간을 골라 주세요."],[133.15,137.25,"마음에 들면 이런 곳 좋아요를 눌러 주세요."],[138.15,142.5,"다음 화면으로 넘어갑니다."],[142.5,145.25,"사진과 리뷰를 남깁니다."],[146.15,151.05,"더하기를 눌러 사진을 올립니다."],[151.05,154.75,"방문 후기를 적어 주세요."],[155.65,160.0,"등록을 누르면 리뷰가 등록되고 끝납니다."],[160.0,164.05,"데스크는 수납까지, 환자분은 결제와 리뷰까지."],[164.05,166.0,"이 순서만 기억하세요."]],
+      en: [[0.0,5.0,"Let's take a card payment. This is Naver Connect payment."],[5.0,8.0,"Start on the payment list screen."],[8.0,12.6,"Check the balance due matches the amount to collect."],[12.6,17.5,"Tap the blue card-shaped Add payment button."],[17.5,19.75,"Check just the four items below, then receive payment."],[20.8,24.6,"Check the leftmost Card terminal tab."],[24.6,28.55,"Card / Pay should be switched on in blue."],[28.55,33.5,"For 50,000 won or more, set the installment months."],[33.5,38.75,"Gounmom Card: pick Maternity voucher at the bottom of the list."],[39.75,44.5,"Check the amount, then press Receive payment at the bottom right."],[44.5,47.75,"Pressing Receive payment opens the payment method window."],[48.85,52.75,"Physical card, Samsung Pay and Apple Pay are Card payment."],[53.85,58.0,"QR, barcode and Face Sign are Pay payment."],[58.0,62.27,"Card payment: physical card, Samsung Pay, Apple Pay."],[62.27,65.55,"Pay payment: QR / barcode and Face Sign."],[65.55,69.0,"The wrong one fails the payment, so check."],[69.0,71.75,"Now the patient pays."],[72.85,76.75,"Insert the physical card fully into the card-shaped slot."],[77.9,81.75,"Samsung Pay: touch the top of the phone to the marked spot."],[82.9,86.75,"Apple Pay: hold it in the same spot."],[87.95,91.75,"Face Sign: tap it and show the face."],[92.85,97.5,"Tap Simple pay, then scan the QR code or barcode."],[97.5,100.75,"When payment is done, the review screen appears."],[101.8,105.75,"Enter the patient's mobile number on the keypad."],[107.25,110.55,"Check the number, then press Send."],[111.5,115.5,"A review text message goes to the patient's phone."],[115.5,120.5,"In the message, tap the visit experience link."],[120.5,123.25,"The review page opens."],[124.3,127.75,"Choose one of the two options for how they visited."],[128.75,132.25,"Pick the waiting time."],[133.15,137.25,"If they liked it, tap I like this place."],[138.15,142.5,"Move on to the next screen."],[142.5,145.25,"Add a photo and a review."],[146.15,151.05,"Tap plus to upload a photo."],[151.05,154.75,"Write a short visit review."],[155.65,160.0,"Press Register and the review is posted."],[160.0,164.28,"The desk handles up to checkout; the patient pays and reviews."],[164.28,166.0,"Just remember this order."]],
+      zh: [[0.0,5.0,"刷卡收款这样操作。这是Naver Connect支付。"],[5.0,8.0,"从收费明细画面开始。"],[8.0,12.6,"确认剩余金额与应收金额一致。"],[12.6,17.5,"点击蓝色卡片形状的“添加收费”。"],[17.5,19.75,"确认下面四项即可收费。"],[20.8,24.6,"确认最左边的“终端支付”标签。"],[24.6,28.55,"银行卡·快捷支付显示为蓝色即可。"],[28.55,33.5,"5万韩元以上时，请设置分期期数。"],[33.5,38.75,"Gounmom卡：在分期列表最下方选择“孕妇补贴”。"],[39.75,44.5,"确认金额后，点击右下角的“收费”。"],[44.5,47.75,"点击收费后会弹出选择支付方式的窗口。"],[48.85,52.75,"实体卡、Samsung Pay、Apple Pay属于“刷卡支付”。"],[53.85,58.0,"二维码、条形码、刷脸支付属于“扫码支付”。"],[58.0,63.25,"刷卡支付：实体卡、Samsung Pay、Apple Pay。"],[63.25,66.29,"扫码支付：二维码·条形码和刷脸支付。"],[66.29,69.0,"选错就无法完成支付，请注意确认。"],[69.0,71.75,"由患者本人支付。"],[72.85,76.75,"实体卡插到卡形卡槽，插到底。"],[77.9,81.75,"Samsung Pay请将手机上半部分贴近标记处。"],[82.9,86.75,"Apple Pay也贴在同一个位置。"],[87.95,91.75,"点击刷脸支付（Face Sign）并对准脸部。"],[92.85,97.5,"点击快捷支付，扫描二维码或条形码。"],[97.5,100.75,"支付结束后会出现评价画面。"],[101.8,105.75,"用数字键输入患者的手机号。"],[107.25,110.55,"确认号码后点击发送。"],[111.5,115.5,"患者的手机将收到评价短信。"],[115.5,120.5,"点击短信中的就诊体验链接。"],[120.5,123.25,"评价页面打开。"],[124.3,127.75,"选择就诊方式（两者之一）。"],[128.75,132.25,"选择等待时间。"],[133.15,137.25,"满意的话请点击“喜欢这里”。"],[138.15,142.5,"进入下一个画面。"],[142.5,145.25,"上传照片并写评价。"],[146.15,151.05,"点击加号上传照片。"],[151.05,154.75,"写一下就诊感受。"],[155.65,160.0,"点击“注册”即可完成评价。"],[160.0,163.92,"前台负责收费，患者负责支付和评价。"],[163.92,166.0,"记住这个顺序就好。"]],
+      ja: [[0.0,5.0,"カード決済のやり方です。Naver Connect決済です。"],[5.0,8.0,"会計一覧画面から始めます。"],[8.0,12.6,"残額が請求金額と一致するか確認します。"],[12.6,17.5,"青いカード型の「会計を追加」を押します。"],[17.5,19.75,"下の4点だけ確認して会計します。"],[20.8,24.6,"一番左の「端末決済」タブを確認します。"],[24.6,28.55,"カード・ペイが青く点灯していればOKです。"],[28.55,33.5,"5万ウォン以上のときは分割回数を合わせます。"],[33.5,38.75,"コウンマムカードは分割リストの一番下、「妊婦バウチャー」を選びます。"],[39.75,44.5,"金額を確認して、右下の「会計」を押します。"],[44.5,47.75,"会計を押すと支払い方法を選ぶ画面が出ます。"],[48.85,52.75,"実物カード・Samsung Pay・Apple Payは「カード決済」です。"],[53.85,58.0,"QR・バーコード・フェイスサインは「ペイ決済」です。"],[58.0,62.67,"カード決済は実物カード・Samsung Pay・Apple Pay。"],[62.67,65.97,"ペイ決済はQR・バーコードとフェイスサインです。"],[65.97,69.0,"間違えると決済できないので確認してください。"],[69.0,71.75,"患者さんが支払います。"],[72.85,76.75,"実物カードはカード型の差込口に最後まで差し込みます。"],[77.9,81.75,"Samsung Payはスマホの上部を表示された場所に当てます。"],[82.9,86.75,"Apple Payも同じ場所に当てます。"],[87.95,91.75,"フェイスサインを押して顔を映します。"],[92.85,97.5,"かんたん決済を押して、QRやバーコードをスキャンします。"],[97.5,100.75,"決済が終わるとレビュー画面が出ます。"],[101.8,105.75,"数字キーで患者さんの携帯番号を入力します。"],[107.25,110.55,"番号を確認して送信を押します。"],[111.5,115.5,"患者さんのスマホにレビューのSMSが届きます。"],[115.5,120.5,"SMS内の来院体験リンクを押します。"],[120.5,123.25,"レビュー画面が開きます。"],[124.3,127.75,"利用方法を2つから1つ選びます。"],[128.75,132.25,"待ち時間を選びます。"],[133.15,137.25,"気に入ったら「こんなところが好き」を押します。"],[138.15,142.5,"次の画面に進みます。"],[142.5,145.25,"写真とレビューを残します。"],[146.15,151.05,"プラスを押して写真を上げます。"],[151.05,154.75,"来院の感想を書きます。"],[155.65,160.0,"登録を押すとレビューが投稿され完了です。"],[160.0,163.67,"会計までは受付、支払いとレビューは患者さん。"],[163.67,166.0,"この順番だけ覚えてください。"]]
+    },
+    "cash-receipt": {
+      ko: [[0.0,5.05,"현금영수증 결제, 이렇게 하세요. 따라 누르면 돼요."],[5.05,8.05,"수납내역 화면부터 시작해요."],[8.05,11.7,"남은 금액이 받을 금액과 같은지 꼭 확인하세요."],[12.9,17.55,"파란 카드 모양의 수납 추가를 누릅니다."],[17.55,19.7,"수납 추가 창이 열렸습니다."],[20.85,23.7,"맨 왼쪽 단말기 결제 탭이에요."],[24.9,29.05,"현금영수증은 현금 계좌이체를 누르면 시작돼요."],[29.05,34.55,"현금영수증은 소비자, 사업자, 자진발급, 세 가지예요."],[34.55,38.2,"개인 현금영수증은 소비자 소득공제를 누릅니다."],[39.4,43.7,"신분확인번호에 환자분 번호가 맞는지 확인하세요."],[44.85,49.7,"다른 번호로 하시려면 번호 칸을 더블클릭해서 고치세요."],[50.8,53.7,"사업자 증빙은 지출증빙을 눌러요."],[54.85,59.55,"신분확인정보 칸에 사업자번호를 입력합니다."],[59.55,64.05,"환자분이 번호를 안 주시면 자진발급제도를 눌러요."],[64.05,67.2,"진료비 10만 원 이상 현금 결제라면,"],[67.2,70.2,"번호를 안 받아도 꼭 발행해야 해요."],[71.35,75.2,"상세결제수단에서 창구수납이나 계좌이체를 골라요."],[76.4,80.55,"금액을 확인하고 아래 수납을 누릅니다."],[80.55,84.55,"결제 완료, 현금영수증 발급이 끝났어요."],[84.55,88.53,"정리하면, 종류를 고르고 번호를 넣고,"],[88.53,91.0,"수납을 누르면 끝이에요."]],
+      en: [[0.0,5.05,"Cash receipt payment, like this. Just follow along."],[5.05,8.05,"Start on the payment list screen."],[8.05,11.7,"Be sure the balance due matches the amount to collect."],[12.9,17.55,"Tap the blue card-shaped Add payment button."],[17.55,19.7,"The Add payment window is open."],[20.85,23.7,"This is the leftmost Card terminal tab."],[24.9,29.05,"For a cash receipt, tap Cash / Bank transfer."],[29.05,34.55,"There are three types: consumer, business, voluntary."],[34.55,38.2,"For a personal cash receipt, tap Consumer income deduction."],[39.4,43.7,"Check that the ID number is the patient's number."],[44.85,49.7,"For another number, double-click the field and edit it."],[50.8,53.7,"For business proof, tap Expense proof."],[54.85,59.55,"Enter the business registration number in the ID field."],[59.55,64.05,"If the patient gives no number, tap Voluntary issuance."],[64.05,67.06,"For cash medical fees of 100,000 won or more,"],[67.06,70.2,"you must issue a receipt even without a number."],[71.35,75.2,"In Detailed method, choose Counter payment or Bank transfer."],[76.4,80.55,"Check the amount and press Receive payment below."],[80.55,84.55,"Payment done, the cash receipt is issued."],[84.55,88.51,"To sum up: choose the type, enter a number,"],[88.51,91.0,"then press Receive payment."]],
+      zh: [[0.0,5.05,"现金收据这样开具，跟着点就可以。"],[5.05,8.05,"从收费明细画面开始。"],[8.05,11.7,"请务必确认剩余金额与应收金额一致。"],[12.9,17.55,"点击蓝色卡片形状的“添加收费”。"],[17.55,19.7,"“添加收费”窗口已打开。"],[20.85,23.7,"这是最左边的“终端支付”标签。"],[24.9,29.05,"现金收据请点击“现金/银行转账”。"],[29.05,34.55,"现金收据有三种：个人、企业、自动开具。"],[34.55,38.2,"个人现金收据请点击“消费者所得扣除”。"],[39.4,43.7,"确认身份确认号码是否为患者的号码。"],[44.85,49.7,"需要换号时，双击号码栏修改。"],[50.8,53.7,"企业凭证请点击“支出凭证”。"],[54.85,59.55,"在身份确认信息栏输入营业执照号。"],[59.55,64.05,"患者不提供号码时，点击“自动开具”。"],[64.05,67.66,"诊疗费现金支付满10万韩元以上时，"],[67.66,70.2,"即使没有号码也必须开具。"],[71.35,75.2,"在详细支付方式中选择窗口收费或银行转账。"],[76.4,80.55,"确认金额后点击下方的“收费”。"],[80.55,84.55,"支付完成，现金收据已开具。"],[84.55,88.58,"总结一下：选择种类、输入号码，"],[88.58,91.0,"点击收费就完成了。"]],
+      ja: [[0.0,5.05,"現金領収書の発行のしかたです。順番に押していけばOKです。"],[5.05,8.05,"会計一覧画面から始めます。"],[8.05,11.7,"残額が請求金額と一致するか必ず確認してください。"],[12.9,17.55,"青いカード型の「会計を追加」を押します。"],[17.55,19.7,"「会計を追加」画面が開きました。"],[20.85,23.7,"一番左の「端末決済」タブです。"],[24.9,29.05,"現金領収書は「現金・口座振替」を押すと始まります。"],[29.05,34.55,"現金領収書は消費者・事業者・自主発行の3種類です。"],[34.55,38.2,"個人の現金領収書は「消費者所得控除」を押します。"],[39.4,43.7,"本人確認番号が患者さんの番号か確認します。"],[44.85,49.7,"別の番号にするときは番号欄をダブルクリックして直します。"],[50.8,53.7,"事業者の証明は「支出証明」を押します。"],[54.85,59.55,"本人確認情報欄に事業者番号を入力します。"],[59.55,64.05,"番号をもらえないときは「自主発行」を押します。"],[64.05,67.49,"診療費10万ウォン以上の現金決済なら、"],[67.49,70.2,"番号がなくても必ず発行します。"],[71.35,75.2,"詳細決済手段で窓口会計か口座振替を選びます。"],[76.4,80.55,"金額を確認して下の「会計」を押します。"],[80.55,84.55,"決済完了、現金領収書の発行が終わりました。"],[84.55,88.64,"まとめると、種類を選んで番号を入れて、"],[88.64,91.0,"会計を押せば完了です。"]]
+    },
+    "review": {
+      ko: [[0.0,5.47,"네이버커넥트 결제 후 네이버 리뷰 작성 방법을 안내해 드립니다."],[5.47,9.97,"결제 완료 후 단말기 화면에 휴대폰 번호를 입력하고,"],[9.97,12.63,"보내기 버튼을 누릅니다."],[12.63,16.87,"환자분 휴대폰으로 도착한 마이플레이스 안내 문자에서,"],[16.87,19.13,"링크를 누릅니다."],[19.13,22.2,"이용 방법과 대기 시간을 선택하고,"],[22.2,24.63,"다음 버튼을 누릅니다."],[24.63,27.47,"사진과 리뷰 내용을 작성한 뒤,"],[27.47,31.5,"등록 버튼을 누르면 리뷰가 최종 완료됩니다."],[31.5,36.77,"간단한 4단계로 결제 후 리뷰 참여까지 안내할 수 있습니다."]],
+      en: [[0.0,5.47,"Here's how to leave a Naver review after a Naver Connect payment."],[5.47,9.97,"After payment, enter the phone number on the terminal,"],[9.97,12.63,"then press Send."],[12.63,16.87,"In the MyPlace message on the patient's phone,"],[16.87,19.13,"tap the link."],[19.13,22.2,"Choose how they visited and the wait time,"],[22.2,24.63,"then press Next."],[24.63,27.47,"Add a photo and write the review,"],[27.47,31.5,"then press Register to finish."],[31.5,36.77,"Four simple steps take them from payment to a review."]],
+      zh: [[0.0,5.47,"下面介绍Naver Connect支付后写Naver评价的方法。"],[5.47,9.97,"支付完成后在终端画面输入手机号，"],[9.97,12.63,"然后点击发送按钮。"],[12.63,16.87,"在患者手机收到的MyPlace通知短信中，"],[16.87,19.13,"点击链接。"],[19.13,22.2,"选择就诊方式和等待时间，"],[22.2,24.63,"然后点击“下一步”。"],[24.63,27.47,"上传照片并写评价内容，"],[27.47,31.5,"点击“注册”即可完成评价。"],[31.5,36.77,"简单的4个步骤，从支付到写评价全程引导。"]],
+      ja: [[0.0,5.47,"Naver Connect決済のあと、Naverレビューを書く方法をご案内します。"],[5.47,9.97,"決済後、端末画面に携帯番号を入力して、"],[9.97,12.63,"送信ボタンを押します。"],[12.63,16.87,"患者さんのスマホに届くMyPlaceのSMSで、"],[16.87,19.13,"リンクを押します。"],[19.13,22.2,"利用方法と待ち時間を選んで、"],[22.2,24.63,"次へボタンを押します。"],[24.63,27.47,"写真とレビューを書いて、"],[27.47,31.5,"登録ボタンを押すと完了です。"],[31.5,36.77,"簡単な4ステップで、決済からレビュー投稿まで案内できます。"]]
+    }
+  };
+
   var sPick   = document.getElementById("s-pick");
   var sWatch  = document.getElementById("s-watch");
   var subs    = document.getElementById("subs");
@@ -885,6 +971,9 @@
   var vTitle  = document.getElementById("vTitle");
   var vMeta   = document.getElementById("vMeta");
   var stepsEl = document.getElementById("steps");
+  var subbar   = document.getElementById("subbar");
+  var subTxt   = document.getElementById("subTxt");
+  var langSel  = document.getElementById("langSel");
   var nextBtn = document.getElementById("nextBtn");
   var backBtn = document.getElementById("backBtn");
   var troubleBtn = document.getElementById("troubleBtn");
@@ -895,7 +984,7 @@
   var shGuide    = document.getElementById("shGuide");
   var shTrouble  = document.getElementById("shTrouble");
 
-  var state = { group:"kpn", lesson:null, slow:false };
+  var state = { group:"kpn", lesson:null, slow:false, lang:"off" };
   var lastFocus = null;
 
   function byId(id){
@@ -981,6 +1070,7 @@
 
     renderSteps(l);
     markSubs();
+    syncSub();
 
     var nx = nextOf(l);
     nextBtn.textContent = !nx ? "단말기 다시 고르기 ›"
@@ -1040,6 +1130,84 @@
     return k > -1 && ORDER.length > 1 ? byId(ORDER[(k+1) % ORDER.length]) : null;
   }
 
+  /* ── 자막 (한국어 · English · 中文 · 日本語) ───────── */
+  var SUBLANGS = [
+    {id:"off", label:"끄기"},
+    {id:"ko",  label:"한국어"},
+    {id:"en",  label:"English"},
+    {id:"zh",  label:"中文"},
+    {id:"ja",  label:"日本語"}
+  ];
+  var LANG_KEY = "hkp.subtitleLang";
+  state.lang = readLang();
+
+  function readLang(){
+    try {
+      var s = window.localStorage.getItem(LANG_KEY);
+      for(var i=0;i<SUBLANGS.length;i++){ if(SUBLANGS[i].id === s) return s; }
+    } catch(e) {}
+    return "off";
+  }
+  function saveLang(id){
+    try { window.localStorage.setItem(LANG_KEY, id); } catch(e) {}
+  }
+
+  function renderLang(){
+    langSel.innerHTML = "";
+    SUBLANGS.forEach(function(l){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("role","radio");
+      b.setAttribute("aria-checked", state.lang === l.id ? "true" : "false");
+      b.setAttribute("aria-label", l.id === "off" ? "자막 끄기" : "자막 " + l.label);
+      b.textContent = l.label;
+      b.addEventListener("click", function(){ setLang(l.id); });
+      langSel.appendChild(b);
+    });
+  }
+  function setLang(id){
+    state.lang = id;
+    saveLang(id);
+    var btns = langSel.querySelectorAll("button");
+    for(var i=0;i<btns.length;i++){
+      btns[i].setAttribute("aria-checked", btns[i].textContent === labelOf(id) ? "true" : "false");
+    }
+    syncSub();
+  }
+  function labelOf(id){
+    for(var i=0;i<SUBLANGS.length;i++){ if(SUBLANGS[i].id === id) return SUBLANGS[i].label; }
+    return "";
+  }
+  function cueAt(arr, t){
+    var lo = 0, hi = arr.length - 1, mid;
+    while(lo <= hi){
+      mid = (lo + hi) >> 1;
+      if(t < arr[mid][0]) hi = mid - 1;
+      else if(t >= arr[mid][1]) lo = mid + 1;
+      else return arr[mid][2];
+    }
+    return "";
+  }
+  function syncSub(){
+    if(state.lang === "off" || !state.lesson){ subbar.hidden = true; return; }
+    var pack = SUBS[state.lesson.id];
+    var arr = pack && pack[state.lang];
+    if(!arr || !arr.length){ subbar.hidden = true; return; }
+    subbar.hidden = false;
+    var txt = cueAt(arr, v.currentTime) || "\u00A0";
+    if(subTxt.textContent !== txt){ subTxt.textContent = txt; }
+  }
+  var subTimer = null;
+  function subTimerOn(){
+    if(subTimer) return;
+    subTimer = window.setInterval(syncSub, 120);
+  }
+  function subTimerOff(){
+    if(!subTimer) return;
+    window.clearInterval(subTimer);
+    subTimer = null;
+  }
+
   /* ── 재생 컨트롤 ─────────────────────────────── */
   function togglePlay(){
     if(v.paused){
@@ -1052,12 +1220,15 @@
   bigPlay.addEventListener("click", togglePlay);
   v.addEventListener("click", togglePlay);
 
-  v.addEventListener("play",  function(){ pl.classList.add("playing"); });
-  v.addEventListener("pause", function(){ pl.classList.remove("playing"); });
-  v.addEventListener("ended", function(){ pl.classList.remove("playing"); });
+  v.addEventListener("play",  function(){ pl.classList.add("playing"); subTimerOn(); });
+  v.addEventListener("pause", function(){ pl.classList.remove("playing"); subTimerOff(); syncSub(); });
+  v.addEventListener("ended", function(){ pl.classList.remove("playing"); subTimerOff(); syncSub(); });
+  v.addEventListener("seeking", syncSub);
+  v.addEventListener("seeked", syncSub);
 
   v.addEventListener("loadedmetadata", function(){
     pTime.textContent = fmt(v.currentTime) + " / " + fmt(v.duration || state.lesson.dur);
+    syncSub();
   });
   v.addEventListener("timeupdate", function(){
     var d = v.duration || state.lesson.dur;
@@ -1065,6 +1236,7 @@
     pFill.style.width = Math.min(100, (v.currentTime / d) * 100) + "%";
     pTrack.setAttribute("aria-valuenow", Math.round((v.currentTime / d) * 100));
     highlight(activeIndex());
+    syncSub();
   });
 
   function seekFromEvent(e){
@@ -1074,6 +1246,7 @@
     var ratio = Math.min(1, Math.max(0, x / r.width));
     v.currentTime = ratio * d;
     highlight(activeIndex());
+    syncSub();
   }
   pTrack.addEventListener("click", seekFromEvent);
   pTrack.addEventListener("keydown", function(e){
@@ -1150,6 +1323,8 @@
 
   /* 시작 */
   state.lesson = LESSONS[0];
+  renderLang();
+  syncSub();
 })();
 </script>
 </body>
