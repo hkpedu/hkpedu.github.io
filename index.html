@@ -374,13 +374,12 @@
   .gd + .gd{margin-top:9px}
   .gd:hover{border-color:#C7D8EE;background:#F6FAFF;box-shadow:0 4px 14px -10px rgba(15,23,42,.45)}
   .gd-main{
-    display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"pic pic" "txt go";
-    align-items:center;gap:11px 10px;
+    display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:12px;
     width:100%;padding:0;border:0;background:none;text-align:left;
     font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;
   }
   .gd-main:active{transform:scale(.995)}
-  .gd-go{grid-area:go;justify-self:end;font-size:17px;line-height:1;color:#9BAEC5;transition:transform .16s ease,color .16s ease}
+  .gd-go{font-size:17px;line-height:1;color:#9BAEC5;transition:transform .16s ease,color .16s ease}
   .gd-main:hover .gd-go{transform:translateX(2px);color:#2E6BD6}
   .gd-chips{display:grid;grid-template-columns:1fr 1fr;gap:7px}
   .gd-chips button{
@@ -394,13 +393,13 @@
   .gd-chips button::before{content:"▶";font-size:8px;color:#5B8CE0}
   .gd-chips button:hover{background:#EFF6FF;border-color:#B7D1F3}
   .gd-chips button:active{transform:scale(.98)}
-  .gd-pic{grid-area:pic;width:100%;aspect-ratio:5/4;border-radius:12px;background:var(--tile);display:block;overflow:hidden}
+  .gd-pic{height:62px;border-radius:11px;background:var(--tile);display:grid;place-items:center;overflow:hidden}
   .gd-pic img{
-    display:block;width:100%;height:100%;object-fit:cover;object-position:center;
-    background:#fff;border-radius:12px;
-    box-shadow:0 0 0 1px rgba(15,23,42,.08), 0 6px 14px -12px rgba(15,23,42,.65);
+    height:52px;width:54px;padding:3px;object-fit:contain;
+    background:#fff;border-radius:8px;
+    box-shadow:0 0 0 1px rgba(15,23,42,.06), 0 3px 8px -5px rgba(15,23,42,.5);
   }
-  .gd-txt{grid-area:txt;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .gd-txt{min-width:0;display:flex;flex-direction:column;gap:2px}
   .gd-txt b{font-size:14px;font-weight:800;letter-spacing:-.025em;color:var(--ink);line-height:1.35}
   .gd-txt span{font-size:11px;color:var(--muted);letter-spacing:-.01em}
   .gd-tip{
@@ -570,9 +569,10 @@
     .sheet h3{font-size:21px}
     .sh-sub{font-size:13.5px}
     .gd{padding:13px}
-    .gd-main{grid-template-columns:168px minmax(0,1fr) auto;grid-template-areas:"pic txt go";gap:14px}
+    .gd-main{grid-template-columns:76px minmax(0,1fr) auto}
     .gd-chips button{font-size:12.5px;padding:9px 8px}
-    .gd-pic{width:168px}
+    .gd-pic{height:70px}
+    .gd-pic img{height:60px;width:62px}
     .gd-txt b{font-size:14.5px}
     .gd-txt span{font-size:11.5px}
     .chk li{font-size:14px;padding:12px 14px 12px 40px}
@@ -757,7 +757,7 @@
 
       <div class="gd">
         <button class="gd-main" type="button" data-lesson="kpn-toss" aria-label="KPN 단말기 영상 보기">
-          <span class="gd-pic"><img src="guide-kpn-screen.jpg" alt="수납을 누른 뒤 KPN 단말기에 뜨는 토스 · 네이버 결제 화면"></span>
+          <span class="gd-pic"><img src="term-mpos1901.png" alt="KPN 단말기"></span>
           <span class="gd-txt">
             <b>수납 → 토스 · 네이버 화면</b>
             <span>KPN 단말기 · MPOS-1901AE / SCS-4200</span>
@@ -772,7 +772,7 @@
 
       <div class="gd">
         <button class="gd-main" type="button" data-lesson="kis-toss" aria-label="KIS · KOCES 단말기 영상 보기">
-          <span class="gd-pic"><img src="guide-kis-screen.jpg" alt="수납을 누른 뒤 KIS · KOCES 단말기에 뜨는 카드 · 페이 선택 화면"></span>
+          <span class="gd-pic"><img src="term-npc1000.png" alt="KIS · KOCES 단말기"></span>
           <span class="gd-txt">
             <b>수납 → 카드 · 페이 선택 화면</b>
             <span>KIS · KOCES · NPC-1000</span>
