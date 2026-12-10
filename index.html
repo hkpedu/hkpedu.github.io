@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1B2B">
+<meta name="theme-color" content="#E3EEFF">
 <title>한국결제시스템 단말기 교육</title>
 <style>
   :root{
@@ -58,30 +58,19 @@
   /* ── 상단 헤더 ─────────────────────────────────── */
   .hd{
     position:sticky;top:0;z-index:40;
-    padding:calc(11px + env(safe-area-inset-top)) 16px 11px;
+    padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
     background:
-      radial-gradient(120% 180% at 96% -40%, rgba(18,183,106,.34) 0%, rgba(18,183,106,0) 58%),
-      radial-gradient(90% 150% at 0% -30%, rgba(37,99,235,.42) 0%, rgba(37,99,235,0) 62%),
-      linear-gradient(160deg,#0B1B2B 0%, #10243A 62%, #0C1D2F 100%);
-    color:#fff;
-    box-shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 10px 24px -22px rgba(6,17,29,.9);
+      radial-gradient(120% 170% at 3% -55%, rgba(37,99,235,.11) 0%, rgba(37,99,235,0) 62%),
+      radial-gradient(115% 165% at 100% -45%, rgba(56,132,255,.13) 0%, rgba(56,132,255,0) 60%),
+      linear-gradient(180deg,#E3EEFF 0%, #F1F7FF 72%, #F7FBFF 100%);
+    color:var(--ink);
+    border-bottom:1px solid #DCE7F8;
+    box-shadow:0 10px 22px -24px rgba(15,23,42,.55);
   }
-  .hd-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
-  .hd .brand{display:flex;flex-direction:column;gap:1px;min-width:0}
-  .hd .brand b{font-size:15.5px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
-  .hd .brand span{font-size:10.5px;letter-spacing:.02em;color:rgba(255,255,255,.62);font-weight:600}
-  .hd .call{
-    flex:0 0 auto;
-    display:inline-flex;align-items:center;gap:6px;
-    height:36px;padding:0 14px;border-radius:999px;
-    background:linear-gradient(180deg,#16C27A,#0FA968);
-    color:#fff;text-decoration:none;
-    font-size:13.5px;font-weight:800;letter-spacing:-.01em;
-    box-shadow:0 6px 16px -8px rgba(16,169,104,.95), 0 0 0 1px rgba(255,255,255,.14) inset;
-    transition:transform .14s ease, filter .14s ease;
-  }
-  .hd .call svg{width:15px;height:15px}
-  .hd .call:active{transform:scale(.97)}
+  .hd-in{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;text-align:center}
+  .hd .brand{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+  .hd .brand b{font-size:15.5px;font-weight:800;letter-spacing:-.012em;line-height:1.2;color:#0F172A}
+  .hd .brand span{font-size:11px;line-height:1.3;letter-spacing:.005em;color:#1D4ED8;font-weight:700}
 
   /* ── 화면 공통 ─────────────────────────────────── */
   .screen[hidden]{display:none}
@@ -444,12 +433,10 @@
     .app{max-width:none;box-shadow:none;background:var(--bg)}
 
     .hd{padding:0}
-    .hd-in{max-width:1140px;margin:0 auto;padding:15px 32px}
-    .hd .brand{gap:2px}
+    .hd-in{max-width:1140px;margin:0 auto;padding:16px 32px}
+    .hd .brand{gap:3px}
     .hd .brand b{font-size:18px;letter-spacing:-.02em}
-    .hd .brand span{font-size:11.5px;letter-spacing:.03em;color:rgba(255,255,255,.66)}
-    .hd .call{height:40px;padding:0 18px;font-size:14.5px;gap:7px}
-    .hd .call svg{width:16px;height:16px}
+    .hd .brand span{font-size:12px;letter-spacing:.01em}
 
     .pad{padding:0 var(--pad-x) 26px}
     .pad.p1{max-width:1000px;width:100%;margin:0 auto;padding:0 var(--pad-x);display:flex;flex-direction:column;justify-content:center;flex:1 1 auto}
@@ -541,7 +528,6 @@
     .pick:hover .pick-txt .go{color:#1D4ED8}
     .dash:hover{border-color:#93A8C4;background:#EAF1FB;color:var(--ink-2)}
     .solo:hover{border-color:#BFD3F2;box-shadow:0 6px 18px -16px rgba(15,23,42,.6)}
-    .hd .call:hover{filter:brightness(1.04)}
     .btn-call:hover{filter:brightness(1.04)}
     .btn-ghost:hover{background:#F3F7FD;border-color:#C8D6E8}
     .btn-next:hover{filter:brightness(1.04)}
@@ -588,14 +574,8 @@
     <div class="hd-in">
       <div class="brand">
         <b>한국결제시스템</b>
-        <span>단말기 교육</span>
+        <span>닥터팔레트 × 단말기 연동결제 안내</span>
       </div>
-      <a class="call" href="tel:01092168878" aria-label="전화 문의 010-9216-8878">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M6.6 3.5h2.2l1.5 3.7-1.9 1.3a11 11 0 0 0 5.1 5.1l1.3-1.9 3.7 1.5v2.2a2.4 2.4 0 0 1-2.6 2.4A15.4 15.4 0 0 1 4.2 6.1 2.4 2.4 0 0 1 6.6 3.5z"/>
-        </svg>
-        전화 문의
-      </a>
     </div>
   </header>
 
