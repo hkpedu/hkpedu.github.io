@@ -983,15 +983,68 @@
     return LESSONS.filter(function(l){ return l.group === g; });
   }
 
+  /* ── 브라우저 히스토리 ─────────────────────────
+     첫 화면(#s-pick)을 기준점으로 두고, 영상 화면·도움말 시트는
+     히스토리 항목을 하나씩만 쌓는다. 그래서 폰·브라우저의 뒤로가기를
+     누르면 구글 등 직전 페이지로 빠져나가지 않고 이전 화면으로 돌아온다. */
+  var HASH_ALIAS = { "cash":"cash-receipt", "kpn":"kpn-toss", "kis":"kis-toss", "review":"review" };
+  var curIdx = 0;        /* 지금 보고 있는 히스토리 항목 번호(앱이 연 항목 0부터) */
+  var curIsSheet = false; /* 지금 항목이 시트용 항목인지 */
+
+  try { if("scrollRestoration" in history){ history.scrollRestoration = "manual"; } } catch(e) {}
+
+  function lessonFromHash(h){
+    var k = String(h || "").replace(/^#/, "").trim();
+    if(!k) return null;
+    return byId(HASH_ALIAS[k] || k);
+  }
+  function cleanUrl(){ return location.pathname + location.search; }
+  function urlFor(id){ return cleanUrl() + "#" + id; }
+  function entryState(idx, view, extra){
+    var o = { hkp:1, i:idx, view:view };
+    if(extra){ for(var k in extra){ if(Object.prototype.hasOwnProperty.call(extra,k)){ o[k] = extra[k]; } } }
+    return o;
+  }
+  /* pushState/replaceState 는 file:// 로 열면 막히므로 해시로 대신한다 */
+  function pushEntry(st, url, hash){
+    try { history.pushState(st, "", url); return true; }
+    catch(e){
+      if(hash){ try { location.hash = hash; return true; } catch(e2) {} }
+      return false;
+    }
+  }
+  function replaceEntry(st, url, hash){
+    try { history.replaceState(st, "", url); return true; }
+    catch(e){
+      if(hash){ try { location.replace("#" + hash); return true; } catch(e2) {} }
+      return false;
+    }
+  }
+  function pushWatchRoute(id){
+    var i = curIdx + 1;
+    if(pushEntry(entryState(i, "watch", {lesson:id}), urlFor(id), id)){
+      curIdx = i;
+      curIsSheet = false;
+    }
+  }
+  function replaceWatchRoute(id){
+    replaceEntry(entryState(curIdx, "watch", {lesson:id}), urlFor(id), id);
+    curIsSheet = false;
+  }
+  function replacePickRoute(){
+    replaceEntry(entryState(curIdx, "pick", {lesson:null}), cleanUrl(), null);
+    curIsSheet = false;
+  }
+
   /* ── 화면 전환 ───────────────────────────────── */
-  function goPick(){
+  function leaveWatchUI(){
     v.pause();
     sWatch.hidden = true;
     sPick.hidden = false;
     window.scrollTo(0,0);
   }
 
-  function goGroup(g, lessonId){
+  function enterWatch(g, lessonId){
     state.group = g;
     var list = groupLessons(g);
     var lesson = byId(lessonId) || list[0];
@@ -1000,6 +1053,18 @@
     window.scrollTo(0,0);
     renderSubs(list);
     setLesson(lesson);
+  }
+
+  /* 첫 화면(단말기 고르기)으로 — 앱 안에서 쌓인 항목이 있으면 뒤로가기로 돌아간다 */
+  function goPick(){
+    if(curIdx > 0){ history.back(); return; }
+    leaveWatchUI();
+    replacePickRoute();
+  }
+
+  function goGroup(g, lessonId){
+    enterWatch(g, lessonId);
+    pushWatchRoute(state.lesson.id);
   }
 
   function renderSubs(list){
@@ -1012,7 +1077,10 @@
       b.setAttribute("role","tab");
       b.setAttribute("aria-selected", state.lesson && state.lesson.id === l.id ? "true" : "false");
       b.textContent = l.sub;
-      b.addEventListener("click", function(){ setLesson(l); });
+      b.addEventListener("click", function(){
+        setLesson(l);
+        replaceWatchRoute(l.id);
+      });
       subs.appendChild(b);
     });
   }
@@ -1242,11 +1310,8 @@
   nextBtn.addEventListener("click", function(){
     var nx = nextOf(state.lesson);
     if(!nx){ goPick(); return; }
-    if(nx.group !== state.group){
-      goGroup(nx.group, nx.id);
-    } else {
-      setLesson(nx);
-    }
+    enterWatch(nx.group, nx.id);
+    replaceWatchRoute(nx.id);
   });
 
   backBtn.addEventListener("click", goPick);
@@ -1262,9 +1327,47 @@
     goGroup("review");
   });
 
+  /* ── 화면 상태 → 보고 있는 화면 되돌리기 ─────── */
+  function currentBase(){
+    return {
+      view: sWatch.hidden ? "pick" : "watch",
+      lesson: sWatch.hidden ? null : (state.lesson && state.lesson.id)
+    };
+  }
+  function applyRoute(st){
+    if(!sheetWrap.hidden){ closeSheetUI(true); }
+    if(st && st.view === "watch"){
+      var l = byId(st.lesson) || LESSONS[0];
+      if(sWatch.hidden || !state.lesson || state.lesson.id !== l.id){
+        enterWatch(l.group, l.id);
+      }
+    } else if(!sWatch.hidden){
+      leaveWatchUI();
+    }
+  }
+  window.addEventListener("popstate", function(e){
+    var st = e.state;
+    if(st && st.hkp){
+      curIdx = (typeof st.i === "number") ? st.i : 0;
+      if(st.view === "sheet"){
+        curIsSheet = true;
+        applyRoute(st.base || { view:"pick", lesson:null });
+        openSheetUI(st.sheet || "guide");
+        return;
+      }
+      curIsSheet = false;
+      applyRoute(st);
+      return;
+    }
+    /* 상태가 없는 항목(직접 연 주소·해시 이동)은 해시를 기준으로 맞춘다 */
+    curIdx = 0;
+    curIsSheet = false;
+    var l = lessonFromHash(location.hash);
+    applyRoute(l ? { view:"watch", lesson:l.id } : { view:"pick", lesson:null });
+  });
+
   /* ── 바텀시트 / 모달 ─────────────────────────── */
-  function openSheet(which){
-    lastFocus = document.activeElement;
+  function openSheetUI(which){
     shGuide.hidden = which !== "guide";
     shTrouble.hidden = which !== "trouble";
     document.querySelector(".sheet").setAttribute("aria-labelledby", which === "guide" ? "sheetTitle" : "sheetTitle2");
@@ -1272,22 +1375,39 @@
     document.body.style.overflow = "hidden";
     sheetX.focus();
   }
-  function closeSheet(){
+  function closeSheetUI(refocus){
     sheetWrap.hidden = true;
     document.body.style.overflow = "";
-    if(lastFocus && lastFocus.focus){ lastFocus.focus(); }
+    if(refocus !== false && lastFocus && lastFocus.focus){ lastFocus.focus(); }
+    lastFocus = null;
+  }
+  function openSheet(which){
+    lastFocus = document.activeElement;
+    var i = curIdx + 1;
+    if(pushEntry(entryState(i, "sheet", { sheet: which, base: currentBase() }), null, null)){
+      curIdx = i;
+      curIsSheet = true;
+    }
+    openSheetUI(which);
+  }
+  /* 시트를 닫으면 시트용 히스토리 항목을 걷어낸다(뒤로가기 한 번 = 시트 닫기) */
+  function closeSheet(){
+    if(curIsSheet){ history.back(); return; }
+    closeSheetUI(true);
   }
   document.getElementById("helpBtn").addEventListener("click", function(){ openSheet("guide"); });
 
-  /* 도움말 시트의 단말기 카드 · 영상 버튼 → 해당 영상 화면으로 바로 이동 */
+  /* 도움말 시트의 단말기 카드 · 영상 버튼 → 해당 영상 화면으로 바로 이동
+     (시트 항목을 영상 항목으로 바꿔 두어 뒤로가기 한 번이면 첫 화면) */
   document.querySelectorAll("[data-lesson]").forEach(function(b){
     b.addEventListener("click", function(ev){
       ev.stopPropagation();
       var l = byId(this.getAttribute("data-lesson"));
       if(!l) return;
-      lastFocus = null;
-      closeSheet();
-      goGroup(l.group, l.id);
+      var wasSheet = curIsSheet;
+      closeSheetUI(false);
+      enterWatch(l.group, l.id);
+      if(wasSheet){ replaceWatchRoute(l.id); } else { pushWatchRoute(l.id); }
     });
   });
   troubleBtn.addEventListener("click", function(){ openSheet("trouble"); });
@@ -1298,10 +1418,20 @@
     if(e.key === "Escape" && !sheetWrap.hidden){ closeSheet(); }
   });
 
-  /* 시작 */
+  /* 시작 — 주소에 영상 해시(#kpn-toss 등)가 있으면 그 영상으로 바로 들어간다 */
   state.lesson = LESSONS[0];
   renderLang();
   syncSub();
+
+  var startLesson = lessonFromHash(location.hash);
+  curIdx = 0;
+  curIsSheet = false;
+  if(startLesson){
+    enterWatch(startLesson.group, startLesson.id);
+    replaceEntry(entryState(0, "watch", {lesson:startLesson.id}), urlFor(startLesson.id), startLesson.id);
+  } else {
+    replaceEntry(entryState(0, "pick", {lesson:null}), cleanUrl(), null);
+  }
 })();
 </script>
 </body>
