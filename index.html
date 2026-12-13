@@ -564,6 +564,7 @@
     .gd-main{grid-template-columns:76px minmax(0,1fr) auto}
     .gd-chips button{font-size:12.5px;padding:9px 8px}
     .gd-chips button.wide{grid-column:auto}
+    .gd-chips button.full2{grid-column:1 / -1}
     .gd-pic{height:70px}
     .gd-pic img{height:60px;width:62px}
     .gd-txt b{font-size:14.5px}
@@ -612,7 +613,7 @@
           <span class="pick-txt">
             <b>KIS · KOCES</b>
             <small>NPC-1000</small>
-            <span class="go">영상 2편 · 4분 23초</span>
+            <span class="go">영상 3편 · 6분 10초</span>
           </span>
         </button>
 
@@ -771,6 +772,7 @@
         <div class="gd-chips">
           <button type="button" data-lesson="kis-toss">토스프론트 영상 <em>1:42</em></button>
           <button type="button" data-lesson="kis-naver">네이버커넥트 영상 <em>2:41</em></button>
+          <button type="button" class="wide full2" data-lesson="kis-naver-cancel">결제취소(네이버커넥트) <em>1:47</em></button>
         </div>
       </div>
 
@@ -926,6 +928,34 @@
       ]
     },
     {
+      id:"kis-naver-cancel", group:"kis", gname:"KIS · KOCES", sub:"결제취소(네이버커넥트)",
+      title:"KIS · KOCES 네이버커넥트 결제 취소",
+      dur:106.5, src:"kis_naver_cancel_final.mp4", poster:"poster-kis-naver-cancel.jpg",
+      steps:[
+        {t:4.8,  n:"수납내역에서 취소할 결제 찾기"},
+        {t:8.0,  n:"수납금액 확인"},
+        {t:12.5, n:"'카드' 결제 내역 클릭"},
+        {t:17.5, n:"수납 정보 창 확인"},
+        {t:21.0, n:"'단말기 연동으로 결제했어요' 확인"},
+        {t:25.5, n:"'수납취소(환불)' 클릭"},
+        {t:30.5, n:"환불 창 · 단말기 결제 확인"},
+        {t:38.0, n:"결제방법 확인"},
+        {t:42.0, n:"'환불하기' 클릭"},
+        {t:47.0, n:"카드 결제 / 페이 결제 선택"},
+        {t:51.0, n:"'카드 결제' 누르기"},
+        {t:56.0, n:"단말기 카드 화면"},
+        {t:60.0, n:"실물 카드"},
+        {t:65.5, n:"삼성페이"},
+        {t:70.5, n:"애플페이"},
+        {t:75.5, n:"'페이 결제'로 이동"},
+        {t:79.0, n:"'페이 결제' 누르기"},
+        {t:84.0, n:"단말기 QR 화면"},
+        {t:87.5, n:"QR · 바코드"},
+        {t:93.35, n:"어떤 걸 눌러야 할까요"},
+        {t:101.0, n:"한눈에 정리"}
+      ]
+    },
+    {
       id:"cash-receipt", group:"cash", gname:"KPN · KIS · KOCES 공통", sub:"",
       title:"현금영수증 결제 방법",
       dur:91, src:"cash_receipt_final.mp4", poster:"poster-cash-receipt.jpg",
@@ -956,7 +986,7 @@
     }
   ];
 
-  var ORDER = ["kpn-toss","kpn-naver","kpn-toss-cancel","kpn-naver-cancel","kis-toss","kis-naver","cash-receipt","review"];
+  var ORDER = ["kpn-toss","kpn-naver","kpn-toss-cancel","kpn-naver-cancel","kis-toss","kis-naver","kis-naver-cancel","cash-receipt","review"];
 
   /* ── 자막 대본 (영상별 · 언어별 [시작, 끝, 문장]) ───────── */
   var SUBS = {
@@ -995,6 +1025,12 @@
       en: [[0,5,"Let's take a card payment. This is Naver Connect payment."],[5,8,"Start on the payment list screen."],[8,12.6,"Check the balance due matches the amount to collect."],[12.6,17.5,"Tap the blue card-shaped Add payment button."],[17.5,19.75,"Check just the four items below, then receive payment."],[20.8,24.6,"Check the leftmost Card terminal tab."],[24.6,28.55,"Card / Pay should be switched on in blue."],[28.55,33.5,"For 50,000 won or more, set the installment months."],[33.5,38.75,"Gounmom Card: pick Maternity voucher at the bottom of the list."],[39.75,44.5,"Check the amount, then press Receive payment at the bottom right."],[44.5,47.75,"Pressing Receive payment opens the payment method window."],[48.85,53.25,"Press Card payment and the terminal shows the card and phone payment screen."],[53.85,57.95,"Press Pay and the terminal shows the QR / barcode scan screen."],[58.1,61.75,"Card payment is for physical cards, Samsung Pay and Apple Pay."],[61.75,64.25,"Pay is for QR and barcode."],[64.25,67.55,"The wrong button means no payment, so check."],[68.6,70.6,"Now the patient pays."],[71.5,76.05,"Insert the physical card fully into the green IC card slot on the right."],[76.55,80,"Samsung Pay: hold the phone up as shown in the picture."],[81.95,84.6,"Apple Pay: hold it at the same height."],[86.9,90.6,"For QR or barcode, hold it in the scan box in the middle of the screen."],[92.95,96.2,"When payment is done, the review screen appears."],[97.25,101.2,"Enter the patient's mobile number on the keypad."],[102.7,106,"Check the number, then press Send."],[106.95,110.95,"A review text message goes to the patient's phone."],[110.95,115.95,"In the message, tap the visit experience link."],[115.95,118.7,"The review page opens."],[119.75,123.2,"Choose one of the two options for how they visited."],[124.2,127.7,"Pick the waiting time."],[128.6,132.7,"If they liked it, tap I like this place."],[133.6,137.95,"Move on to the next screen."],[137.95,140.7,"Add a photo and a review."],[141.6,146.5,"Tap plus to upload a photo."],[146.5,150.2,"Write a short visit review."],[151.1,155.45,"Press Register and the review is posted."],[155.45,159.5,"The desk handles up to checkout; the patient pays and reviews."],[159.5,161.45,"Just remember this order."]],
       zh: [[0,5,"刷卡收款这样操作。这是Naver Connect支付。"],[5,8,"从收费明细画面开始。"],[8,12.6,"确认剩余金额与应收金额一致。"],[12.6,17.5,"点击蓝色卡片形状的“添加收费”。"],[17.5,19.75,"确认下面四项即可收费。"],[20.8,24.6,"确认最左边的“终端支付”标签。"],[24.6,28.55,"银行卡·快捷支付显示为蓝色即可。"],[28.55,33.5,"5万韩元以上时，请设置分期期数。"],[33.5,38.75,"Gounmom卡：在分期列表最下方选择“孕妇补贴”。"],[39.75,44.5,"确认金额后，点击右下角的“收费”。"],[44.5,47.75,"点击收费后会弹出选择支付方式的窗口。"],[48.85,53.25,"点击“刷卡支付”，终端上会显示刷卡和手机支付画面。"],[53.85,57.95,"点击“快捷支付”，终端上会显示二维码·条形码扫描画面。"],[58.1,61.75,"刷卡支付：实体卡、Samsung Pay、Apple Pay。"],[61.75,64.25,"快捷支付：二维码和条形码。"],[64.25,67.55,"选错就无法完成支付，请注意确认。"],[68.6,70.6,"由患者本人支付。"],[71.5,76.05,"实体卡请插进右侧绿色的IC卡槽，插到底。"],[76.55,80,"Samsung Pay请像图片那样把手机贴近。"],[81.95,84.6,"Apple Pay也请在同一高度贴近。"],[86.9,90.6,"二维码或条形码请对准画面中央的扫描框。"],[92.95,96.2,"支付结束后会出现评价画面。"],[97.25,101.2,"用数字键输入患者的手机号。"],[102.7,106,"确认号码后点击发送。"],[106.95,110.95,"患者的手机将收到评价短信。"],[110.95,115.95,"点击短信中的就诊体验链接。"],[115.95,118.7,"评价页面打开。"],[119.75,123.2,"选择就诊方式（两者之一）。"],[124.2,127.7,"选择等待时间。"],[128.6,132.7,"满意的话请点击“喜欢这里”。"],[133.6,137.95,"进入下一个画面。"],[137.95,140.7,"上传照片并写评价。"],[141.6,146.5,"点击加号上传照片。"],[146.5,150.2,"写一下就诊感受。"],[151.1,155.45,"点击“注册”即可完成评价。"],[155.45,159.5,"前台负责收费，患者负责支付和评价。"],[159.5,161.45,"记住这个顺序就好。"]],
       ja: [[0,5,"カード決済のやり方です。Naver Connect決済です。"],[5,8,"会計一覧画面から始めます。"],[8,12.6,"残額が請求金額と一致するか確認します。"],[12.6,17.5,"青いカード型の「会計を追加」を押します。"],[17.5,19.75,"下の4点だけ確認して会計します。"],[20.8,24.6,"一番左の「端末決済」タブを確認します。"],[24.6,28.55,"カード・ペイが青く点灯していればOKです。"],[28.55,33.5,"5万ウォン以上のときは分割回数を合わせます。"],[33.5,38.75,"コウンマムカードは分割リストの一番下、「妊婦バウチャー」を選びます。"],[39.75,44.5,"金額を確認して、右下の「会計」を押します。"],[44.5,47.75,"会計を押すと支払い方法を選ぶ画面が出ます。"],[48.85,53.25,"「カード決済」を押すと、端末にカードとスマホの決済画面が出ます。"],[53.85,57.95,"「ペイ決済」を押すと、端末にQR・バーコードのスキャン画面が出ます。"],[58.1,61.75,"カード決済は実物カード・Samsung Pay・Apple Pay。"],[61.75,64.25,"ペイ決済はQRとバーコードです。"],[64.25,67.55,"間違えると決済できないので確認してください。"],[68.6,70.6,"患者さんが支払います。"],[71.5,76.05,"実物カードは右側の緑のICカード差込口に最後まで入れてください。"],[76.55,80,"Samsung Payは画像のようにスマホを当ててください。"],[81.95,84.6,"Apple Payも同じ高さに当ててください。"],[86.9,90.6,"QRやバーコードは画面中央のスキャンボックスに映してください。"],[92.95,96.2,"決済が終わるとレビュー画面が出ます。"],[97.25,101.2,"数字キーで患者さんの携帯番号を入力します。"],[102.7,106,"番号を確認して送信を押します。"],[106.95,110.95,"患者さんのスマホにレビューのSMSが届きます。"],[110.95,115.95,"SMS内の来院体験リンクを押します。"],[115.95,118.7,"レビュー画面が開きます。"],[119.75,123.2,"利用方法を2つから1つ選びます。"],[124.2,127.7,"待ち時間を選びます。"],[128.6,132.7,"気に入ったら「こんなところが好き」を押します。"],[133.6,137.95,"次の画面に進みます。"],[137.95,140.7,"写真とレビューを残します。"],[141.6,146.5,"プラスを押して写真を上げます。"],[146.5,150.2,"来院の感想を書きます。"],[151.1,155.45,"登録を押すとレビューが投稿され完了です。"],[155.45,159.5,"会計までは受付、支払いとレビューは患者さん。"],[159.5,161.45,"この順番だけ覚えてください。"]]
+    },
+    "kis-naver-cancel": {
+      ko: [[0.0,4.8,"KIS 네이버커넥트 결제 취소 방법입니다."],[4.8,8.0,"수납내역에서 취소할 결제 건을 찾습니다."],[8.0,12.5,"수납금액에서 취소할 결제 건이 맞는지 확인하세요."],[12.5,17.5,"수납금액 아래 카드 줄을 누릅니다. 카드로 결제한 내역이에요."],[17.5,21.0,"수납 정보 창이 열리면 결제 정보를 확인합니다."],[21.0,25.5,"단말기 연동으로 결제했어요, 표시가 있는지 꼭 보세요."],[25.5,30.5,"취소할 결제가 맞으면 수납취소, 환불을 누릅니다."],[30.5,34.0,"환불 창이 열렸습니다. 두 가지만 보세요."],[34.0,38.0,"맨 위 단말기 결제 탭이 선택돼 있어야 합니다."],[38.0,42.0,"결제방법이 카드 페이로 맞는지 확인하세요."],[42.0,47.0,"확인이 끝나면 오른쪽 아래 환불하기를 누릅니다."],[47.0,51.0,"이 창에서 결제했던 방법을 골라 주세요."],[51.0,56.0,"실물 카드, 삼성페이, 애플페이는 카드 결제를 누릅니다."],[56.0,60.0,"카드 결제를 누르면 단말기에 카드와 휴대폰 화면이 뜹니다."],[60.0,65.5,"실물 카드는 오른쪽에 녹색 불이 들어온 홈에 카드를 끝까지 넣습니다."],[65.5,70.5,"삼성페이는 그림과 같이 휴대폰을 대 주세요."],[70.5,75.5,"애플페이도 그림과 같이 같은 자리에 대면 됩니다."],[75.5,79.0,"QR로 결제했으면, 페이 결제를 눌러요."],[79.0,84.0,"페이 결제를 누르면 단말기에 QR, 바코드 스캔 화면이 뜹니다."],[84.0,87.5,"QR이나 바코드는 이 화면에서 보여 주면 됩니다."],[87.5,93.35,"환자분 휴대폰의 QR이나 바코드를 화면 가운데 네모 칸에 비춰 주세요."],[93.35,101.0,"카드는 실물 카드, 삼성페이, 애플페이. 페이는 QR과 바코드. 잘못 고르면 취소가 안 돼요."],[101.0,106.5,"수납금액 확인부터 단말기 취소까지, 이 순서만 기억하세요."]],
+      en: [[0.0,4.8,"How to cancel a payment on the KIS Naver Connect terminal."],[4.8,8.0,"Find the payment to cancel in the payment list."],[8.0,12.5,"Check that it is the payment you want to cancel."],[12.5,17.5,"Tap the card row under the payment amount. This is the card payment."],[17.5,21.0,"When the payment info window opens, check the details."],[21.0,25.5,"Make sure it shows Paid via terminal."],[25.5,30.5,"If it's the right payment, tap Cancel payment (refund)."],[30.5,34.0,"The refund window is open. Just check two things."],[34.0,38.0,"The Card terminal tab at the top must be selected."],[38.0,42.0,"Check the payment method is Card / Pay."],[42.0,47.0,"When done, tap Refund at the bottom right."],[47.0,51.0,"Choose the method you paid with in this window."],[51.0,56.0,"For a physical card, Samsung Pay or Apple Pay, tap Card payment."],[56.0,60.0,"Card payment shows the card and phone screen on the terminal."],[60.0,65.5,"Insert the physical card fully into the slot with the green light on the right."],[65.5,70.5,"Samsung Pay: hold the phone up as shown in the picture."],[70.5,75.5,"Apple Pay: hold it in the same place, as shown."],[75.5,79.0,"If you paid by QR, tap Pay this time."],[79.0,84.0,"Pay shows the QR / barcode scan screen on the terminal."],[84.0,87.5,"Show the QR or barcode on this screen."],[87.5,93.35,"Hold the patient's QR or barcode in the scan box in the middle of the screen."],[93.35,101.0,"Card: physical card, Samsung Pay, Apple Pay. Pay: QR and barcode. The wrong choice means no refund."],[101.0,106.5,"From checking the amount to the terminal refund, just remember this order."]],
+      ja: [[0.0,4.8,"KIS Naver Connectの決済取消のやり方です。"],[4.8,8.0,"会計一覧で取消したい決済を探します。"],[8.0,12.5,"取消したい決済か確認します。"],[12.5,17.5,"会計金額の下のカード行を押します。カード決済の明細です。"],[17.5,21.0,"会計情報の画面が開いたら決済情報を確認します。"],[21.0,25.5,"「端末連動で決済しました」と表示されているか必ず確認してください。"],[25.5,30.5,"取消したい決済なら「会計取消（返金）」を押します。"],[30.5,34.0,"返金画面が開きました。2点だけ確認します。"],[34.0,38.0,"一番上の「端末決済」タブが選ばれている必要があります。"],[38.0,42.0,"決済方法がカード・ペイになっているか確認します。"],[42.0,47.0,"確認が終わったら右下の「返金する」を押します。"],[47.0,51.0,"この画面で決済した方法を選んでください。"],[51.0,56.0,"実物カード・Samsung Pay・Apple Payは「カード決済」を押します。"],[56.0,60.0,"「カード決済」を押すと端末にカードとスマホの画面が出ます。"],[60.0,65.5,"実物カードは右側の緑が点灯した差込口に最後まで入れます。"],[65.5,70.5,"Samsung Payは画像のようにスマホを当ててください。"],[70.5,75.5,"Apple Payも画像のように同じ場所に当てればOKです。"],[75.5,79.0,"QRで決済した場合は「ペイ決済」を押します。"],[79.0,84.0,"「ペイ決済」を押すとQR・バーコードのスキャン画面が出ます。"],[84.0,87.5,"QRやバーコードはこの画面で見せればOKです。"],[87.5,93.35,"患者さんのスマホのQRやバーコードを画面中央の枠に映してください。"],[93.35,101.0,"カードは実物カード・Samsung Pay・Apple Pay。ペイはQRとバーコード。間違えると取消できません。"],[101.0,106.5,"残額確認から端末の取消まで、この順番だけ覚えてください。"]],
+      zh: [[0.0,4.8,"KIS Naver Connect支付取消的方法。"],[4.8,8.0,"在收费明细中找到要取消的付款。"],[8.0,12.5,"确认是要取消的那笔付款。"],[12.5,17.5,"点击收费金额下方的银行卡一行，这是刷卡支付的记录。"],[17.5,21.0,"收费信息窗口打开后，确认支付信息。"],[21.0,25.5,"请务必确认显示“已通过终端联动支付”。"],[25.5,30.5,"确认是这笔付款后，点击“取消收费（退款）”。"],[30.5,34.0,"退款窗口已打开，只需确认两项。"],[34.0,38.0,"必须选中最上方的“终端支付”标签。"],[38.0,42.0,"确认支付方式为银行卡·快捷支付。"],[42.0,47.0,"确认完毕后，点击右下角的“退款”。"],[47.0,51.0,"在这个窗口选择原来的支付方式。"],[51.0,56.0,"实体卡、Samsung Pay、Apple Pay请点击“刷卡支付”。"],[56.0,60.0,"点击“刷卡支付”，终端会显示刷卡和手机支付画面。"],[60.0,65.5,"实体卡请插进右侧亮绿灯的卡槽，插到底。"],[65.5,70.5,"Samsung Pay请像图片那样把手机贴近。"],[70.5,75.5,"Apple Pay也请像图片那样在同一位置贴近。"],[75.5,79.0,"用二维码支付的，请点击“快捷支付”。"],[79.0,84.0,"点击“快捷支付”，会出现二维码·条形码扫描画面。"],[84.0,87.5,"二维码或条形码在这个画面上出示即可。"],[87.5,93.35,"请把患者手机的二维码或条形码对准画面中央的方框。"],[93.35,101.0,"刷卡：实体卡、Samsung Pay、Apple Pay。快捷：二维码和条形码。选错就无法取消。"],[101.0,106.5,"从确认收费金额到终端取消，记住这个顺序就好。"]]
     },
     "cash-receipt": {
       ko: [[0.0,5.05,"현금영수증 결제, 이렇게 하세요. 따라 누르면 돼요."],[5.05,8.05,"수납내역 화면부터 시작해요."],[8.05,11.7,"남은 금액이 받을 금액과 같은지 꼭 확인하세요."],[12.9,17.55,"파란 카드 모양의 수납 추가를 누릅니다."],[17.55,19.7,"수납 추가 창이 열렸습니다."],[20.85,23.7,"맨 왼쪽 단말기 결제 탭이에요."],[24.9,29.05,"현금영수증은 현금 계좌이체를 누르면 시작돼요."],[29.05,34.55,"현금영수증은 소비자, 사업자, 자진발급, 세 가지예요."],[34.55,38.2,"개인 현금영수증은 소비자 소득공제를 누릅니다."],[39.4,43.7,"신분확인번호에 환자분 번호가 맞는지 확인하세요."],[44.85,49.7,"다른 번호로 하시려면 번호 칸을 더블클릭해서 고치세요."],[50.8,53.7,"사업자 증빙은 지출증빙을 눌러요."],[54.85,59.55,"신분확인정보 칸에 사업자번호를 입력합니다."],[59.55,64.05,"환자분이 번호를 안 주시면 자진발급제도를 눌러요."],[64.05,67.2,"진료비 10만 원 이상 현금 결제라면,"],[67.2,70.2,"번호를 안 받아도 꼭 발행해야 해요."],[71.35,75.2,"상세결제수단에서 창구수납이나 계좌이체를 골라요."],[76.4,80.55,"금액을 확인하고 아래 수납을 누릅니다."],[80.55,84.55,"결제 완료, 현금영수증 발급이 끝났어요."],[84.55,88.53,"정리하면, 종류를 고르고 번호를 넣고,"],[88.53,91.0,"수납을 누르면 끝이에요."]],
@@ -1049,6 +1085,8 @@
     var m = Math.floor(t/60), s = t%60;
     return m + ":" + (s<10 ? "0"+s : s);
   }
+  /* 전체 길이 표시는 반올림(durLabel 과 같은 기준) — 106.5초는 1:47 */
+  function fmtTot(sec){ return fmt(Math.round(sec || 0)); }
   function durLabel(sec){
     var s = Math.round(sec);
     if(s < 60) return s + "초";
@@ -1185,7 +1223,7 @@
     v.playbackRate = state.slow ? 0.75 : 1;
     v.defaultPlaybackRate = v.playbackRate;
 
-    pTime.textContent = "0:00 / " + fmt(l.dur);
+    pTime.textContent = "0:00 / " + fmtTot(l.dur);
     pFill.style.width = "0%";
     pl.classList.remove("playing");
 
@@ -1348,12 +1386,12 @@
   v.addEventListener("seeked", syncSub);
 
   v.addEventListener("loadedmetadata", function(){
-    pTime.textContent = fmt(v.currentTime) + " / " + fmt(v.duration || state.lesson.dur);
+    pTime.textContent = fmt(v.currentTime) + " / " + fmtTot(v.duration || state.lesson.dur);
     syncSub();
   });
   v.addEventListener("timeupdate", function(){
     var d = v.duration || state.lesson.dur;
-    pTime.textContent = fmt(v.currentTime) + " / " + fmt(d);
+    pTime.textContent = fmt(v.currentTime) + " / " + fmtTot(d);
     pFill.style.width = Math.min(100, (v.currentTime / d) * 100) + "%";
     pTrack.setAttribute("aria-valuenow", Math.round((v.currentTime / d) * 100));
     highlight(activeIndex());
